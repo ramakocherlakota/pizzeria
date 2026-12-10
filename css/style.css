@@ -419,6 +419,70 @@ input.words::placeholder {
   font-weight: 500;
 }
 
+/* Letters for writing on a pizza. */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 6px;
+}
+
+.key {
+  height: 44px;
+  border-radius: 10px;
+  background: #fff0e4;
+  border: 2px solid transparent;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.key.selected {
+  background: #fff;
+  border-color: #4a2a1f;
+}
+
+/* Choosing a half of a half-and-half pizza. */
+.sides {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sides[hidden] {
+  display: none;
+}
+
+.sides button {
+  flex: 1;
+  min-height: 40px;
+  border-radius: 12px;
+  background: #fff0e4;
+  border: 2px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sides button.selected {
+  background: #fff;
+  border-color: #4a2a1f;
+}
+
+.bake {
+  width: 100%;
+  max-width: 360px;
+  min-height: 56px;
+  border-radius: 18px;
+  background: linear-gradient(#ff8a3d, #e4572e);
+  border: 2px solid #c2411d;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(160, 60, 20, 0.25);
+}
+
+.bake[hidden] {
+  display: none;
+}
+
 /* ---------- the menu ---------- */
 
 .menuSection h3 {
@@ -508,4 +572,162 @@ input.words::placeholder {
   .float.bl {
     bottom: calc(10px + env(safe-area-inset-bottom));
   }
+}
+
+/* No straw. */
+.swatch.none {
+  background: #fff;
+  color: #4a2a1f;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Four dishes fit between Undo and New on a narrow phone. */
+@media (max-width: 420px) {
+  #dishes button {
+    width: 36px;
+  }
+  #undo .lbl, #newDish .lbl {
+    display: none;
+  }
+}
+
+/* ---------- the restaurant ---------- */
+
+.menuPrice {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #2f8a3a;
+}
+
+.menuAdd {
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #8fd19a;
+}
+
+.ticket {
+  margin: 4px 0 14px;
+  padding: 10px 12px 12px;
+  background: #fffdf6;
+  border: 2px dashed #e0b48f;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.ticket h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.ticketEmpty {
+  margin: 0;
+  color: #8a6a5a;
+  font-size: 14px;
+}
+
+.ticketLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dotted #e8cdb5;
+  font-size: 15px;
+}
+
+.ticketLine .what {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ticketLine .cost,
+.ticketTotal span:last-child {
+  min-width: 34px;
+  text-align: right;
+  font-weight: 800;
+}
+
+.qty {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: #fff0e4;
+  border: 2px solid #f3c4a2;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ticketTotal {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ticketActs,
+.ticketKeep {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ticketActs .bake {
+  flex: 1;
+  margin: 0;
+}
+
+.ticketKeep input {
+  flex: 1;
+  min-width: 0;
+}
+
+.meals {
+  margin-bottom: 8px;
+}
+
+.meals h3 {
+  grid-column: 1 / -1;
+  margin: 4px 2px 0;
+  font-size: 16px;
+}
+
+.mealOpen {
+  min-height: 92px;
+  justify-content: center;
+  gap: 4px;
+}
+
+.mealWhat {
+  font-size: 20px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Serving the meal: the kitchen buttons step aside. */
+#backToKitchen {
+  display: none;
+}
+
+.serving #backToKitchen {
+  display: block;
+}
+
+.serving #undo,
+.serving #dishes,
+.serving #newDish,
+.serving #nameTag,
+.serving #sound,
+.serving #save {
+  display: none;
 }

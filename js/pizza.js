@@ -20,6 +20,7 @@
     { id: 'pizza', label: 'Pizza', many: 'Pizzas', icon: '🍕' },
     { id: 'salad', label: 'Salad', many: 'Salads', icon: '🥗' },
     { id: 'dessert', label: 'Dessert', many: 'Desserts', icon: '🍨' },
+    { id: 'drink', label: 'Drink', many: 'Drinks', icon: '🥤' },
   ];
 
   // rim: how much of the pizza is crust.
@@ -34,6 +35,16 @@
     { id: 'round', label: 'Round' },
     { id: 'square', label: 'Square' },
     { id: 'heart', label: 'Heart' },
+    { id: 'calzone', label: 'Calzone' },
+  ];
+
+  // Colors for writing letters on a pizza.
+  const INKS = [
+    { id: 'tomato', label: 'Tomato', color: '#c8321f' },
+    { id: 'pesto', label: 'Pesto', color: '#3f8a2a' },
+    { id: 'cheese', label: 'Cheese', color: '#f6c93c' },
+    { id: 'bbq', label: 'BBQ', color: '#6b2614' },
+    { id: 'cream', label: 'Cream', color: '#fffaf0' },
   ];
 
   const SAUCES = [
@@ -76,6 +87,13 @@
     { id: 'honey', label: 'Honey mustard', color: '#f0c12f' },
   ];
 
+  const BREADS = [
+    { id: 'none', label: 'None' },
+    { id: 'knot', label: 'Garlic knot' },
+    { id: 'stick', label: 'Breadstick' },
+    { id: 'roll', label: 'Roll' },
+  ];
+
   const CONTAINERS = [
     { id: 'cone', label: 'Cone' },
     { id: 'cup', label: 'Cup' },
@@ -92,6 +110,54 @@
     { id: 'blueberry', label: 'Blueberry', color: '#a497e6', bits: '#5a4bb0' },
     { id: 'cookies', label: 'Cookies & cream', color: '#efe7dc', bits: '#2e2522' },
     { id: 'bubblegum', label: 'Bubblegum', color: '#ff9fd4', bits: '#7fd3ff' },
+  ];
+
+  const DESSERT_KINDS = [
+    { id: 'gelato', label: 'Gelato' },
+    { id: 'cake', label: 'Cake' },
+    { id: 'tiramisu', label: 'Tiramisu' },
+    { id: 'cannoli', label: 'Cannoli' },
+    { id: 'cookie', label: 'Cookie' },
+    { id: 'fruit', label: 'Fruit cup' },
+  ];
+
+  const CAKE_FLAVORS = [
+    { id: 'vanilla', label: 'Vanilla', color: '#f5d9a0' },
+    { id: 'chocolate', label: 'Chocolate', color: '#7a4a2e' },
+    { id: 'strawberry', label: 'Strawberry', color: '#f7a8bd' },
+    { id: 'lemon', label: 'Lemon', color: '#f9e27d' },
+    { id: 'redvelvet', label: 'Red velvet', color: '#b8333d' },
+  ];
+
+  const CANNOLI_ENDS = [
+    { id: 'chips', label: 'Choc chips' },
+    { id: 'pistachio', label: 'Pistachio' },
+    { id: 'cherry', label: 'Cherry' },
+  ];
+
+  const COOKIES = [
+    { id: 'chocchip', label: 'Choc chip', color: '#dba566', chips: '#4a2a18' },
+    { id: 'double', label: 'Double choc', color: '#6e4128', chips: '#f6efe2' },
+    { id: 'sugar', label: 'Sprinkle', color: '#f6dcae' },
+    { id: 'oatmeal', label: 'Oatmeal', color: '#c99a5e' },
+  ];
+
+  const DRINKS = [
+    { id: 'lemonade', label: 'Lemonade', color: '#ffe36a', ice: true },
+    { id: 'pink', label: 'Pink lemonade', color: '#ff9fc4', ice: true },
+    { id: 'orange', label: 'Orange juice', color: '#ffa53a' },
+    { id: 'milkshake', label: 'Milkshake' },
+    { id: 'soda', label: 'Fizzy soda', color: '#7a3a1f', ice: true, bubbles: true },
+    { id: 'cocoa', label: 'Hot chocolate' },
+  ];
+
+  const SHAKE_FLAVORS = [
+    { id: 'vanilla', label: 'Vanilla', color: '#fbf0d6' },
+    { id: 'chocolate', label: 'Chocolate', color: '#8a5638' },
+    { id: 'strawberry', label: 'Strawberry', color: '#ffb3c8' },
+    { id: 'mint', label: 'Mint', color: '#bff0d9' },
+    { id: 'banana', label: 'Banana', color: '#fff1a8' },
+    { id: 'blueberry', label: 'Blueberry', color: '#b7a9f0' },
   ];
 
   const DESSERT_SAUCES = [
@@ -117,6 +183,14 @@
       { id: 'basil', label: 'Basil', r: 0.07 },
       { id: 'corn', label: 'Corn', r: 0.062 },
       { id: 'jalapeno', label: 'Jalapeño', r: 0.045 },
+      { id: 'chicken', label: 'Chicken', r: 0.06 },
+      { id: 'spinach', label: 'Spinach', r: 0.065 },
+      { id: 'friedegg', label: 'Egg', r: 0.075 },
+      { id: 'anchovy', label: 'Anchovy', r: 0.07 },
+      { id: 'redpepper', label: 'Red pepper', r: 0.065 },
+      { id: 'parmesan', label: 'Parmesan', r: 0.065 },
+      { id: 'oregano', label: 'Oregano', r: 0.065 },
+      { id: 'letter', label: 'Letters', r: 0.06 },
     ],
     salad: [
       { id: 'cherrytomato', label: 'Tomato', r: 0.05 },
@@ -146,10 +220,22 @@
       { id: 'star', label: 'Star', r: 0.055 },
       { id: 'candle', label: 'Candle', r: 0.1, cy: -0.1 },
     ],
+    drink: [
+      { id: 'lemon', label: 'Lemon', r: 0.07 },
+      { id: 'orangeslice', label: 'Orange', r: 0.07 },
+      { id: 'cherry', label: 'Cherry', r: 0.065, cy: -0.02 },
+      { id: 'cream', label: 'Cream', r: 0.085, cy: -0.02 },
+      { id: 'umbrella', label: 'Umbrella', r: 0.1, cy: -0.06 },
+      { id: 'ice', label: 'Ice', r: 0.06 },
+      { id: 'mint', label: 'Mint leaf', r: 0.06 },
+      { id: 'berry', label: 'Strawberry', r: 0.065 },
+      { id: 'marshmallow', label: 'Marshmallow', r: 0.06 },
+      { id: 'sprinkles', label: 'Sprinkles', r: 0.08 },
+    ],
   };
   // Toppings are drawn this much bigger than their shapes below,
   // so they are easy to see and to grab with a finger.
-  const TOPPING_SCALE = { pizza: 1.45, salad: 1.45, dessert: 1.1 };
+  const TOPPING_SCALE = { pizza: 1.45, salad: 1.45, dessert: 1.1, drink: 1.2 };
   const TOPPING_BY_ID = {};
   for (const dish of Object.keys(TOPPINGS)) {
     TOPPING_BY_ID[dish] = Object.fromEntries(TOPPINGS[dish].map((t) => [t.id, t]));
@@ -160,6 +246,7 @@
     pizza: { x0: -0.62, x1: 0.62, y0: -0.62, y1: 0.62 },
     salad: { x0: -0.62, x1: 0.62, y0: -0.62, y1: 0.62 },
     dessert: { x0: -0.45, x1: 0.45, y0: -0.9, y1: 0.66 },
+    drink: { x0: -0.45, x1: 0.45, y0: -0.9, y1: 0.66 },
   };
 
   const byId = (list, id) => list.find((x) => x.id === id) || list[0];
@@ -167,6 +254,8 @@
   // ---------- helpers ----------
 
   function hexToRgb(hex) {
+    const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(String(hex));
+    if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
     let h = String(hex).replace('#', '');
     if (h.length === 3) h = h.split('').map((c) => c + c).join('');
     const n = parseInt(h, 16) || 0;
@@ -317,13 +406,190 @@
     }
   }
 
+  // The pizza is cut into 8 slices, with lines at these angles. One can be pulled out.
+  const SLICE_ANGLES = Array.from({ length: 8 }, (_, k) => (k * Math.PI) / 4);
+  const SERVED = [0, Math.PI / 4];
+
   function drawPizza(ctx, p, opts) {
     opts = opts || {};
+    if (opts.plate !== false) drawBoard(ctx);
+    if (p.shape === 'calzone') {
+      drawCalzone(ctx, p, opts);
+      return;
+    }
+    const cut = p.cut || 'none';
+    if (cut !== 'served') {
+      pizzaBody(ctx, p, opts);
+      if (cut === 'slices') cutLines(ctx, p);
+      return;
+    }
+    // Everything except one slice...
+    const [a0, a1] = SERVED;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-3, -3, 6, 6);
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, 2, a0, a1);
+    ctx.closePath();
+    ctx.clip('evenodd');
+    pizzaBody(ctx, p, opts);
+    cutLines(ctx, p);
+    ctx.restore();
+    // ...and that slice, pulled out a little, with stretchy cheese.
+    const mid = (a0 + a1) / 2;
+    const dx = Math.cos(mid) * 0.1;
+    const dy = Math.sin(mid) * 0.1;
+    const cheese = byId(CHEESES, p.cheese);
+    if (cheese.color && cheese.id !== 'goat') {
+      ctx.strokeStyle = cheese.color;
+      ctx.lineCap = 'round';
+      for (const [a, r, w] of [[a0 + 0.02, 0.18, 0.012], [a0 + 0.02, 0.3, 0.009], [a1 - 0.02, 0.22, 0.011], [a1 - 0.02, 0.33, 0.008]]) {
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + dx * 0.5, y + dy * 0.5 + 0.015, x + dx, y + dy);
+        ctx.stroke();
+      }
+    }
+    ctx.save();
+    ctx.translate(dx, dy);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, 2, a0, a1);
+    ctx.closePath();
+    ctx.clip();
+    pizzaBody(ctx, p, opts);
+    cutLines(ctx, p);
+    ctx.restore();
+  }
+
+  function cutLines(ctx, p) {
+    const outer = shapePts(p.shape || 'round', 0.5);
+    ctx.save();
+    poly(ctx, outer);
+    ctx.clip();
+    ctx.lineCap = 'round';
+    for (const a of SLICE_ANGLES) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a) * 0.7, Math.sin(a) * 0.7);
+      ctx.strokeStyle = 'rgba(100,45,15,0.5)';
+      ctx.lineWidth = 0.008;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,240,210,0.35)';
+      ctx.lineWidth = 0.003;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /** The sauce, on the whole pizza or on one half (side -1 or 1). */
+  function drawSauce(ctx, p, sauceId, side, rin, shape) {
+    const sauce = byId(SAUCES, sauceId);
+    if (!sauce.color) return;
+    const rnd = seededRandom((p.seed || 1) + 11);
+    const color = p.baked ? shade(sauce.color, -0.1) : sauce.color;
+    ctx.save();
+    if (side) {
+      ctx.beginPath();
+      ctx.rect(side < 0 ? -1 : 0, -1, 1, 2);
+      ctx.clip();
+    }
+    const saucePts = wobblePts(shapePts(shape, rin * 0.97), 0.02, rnd);
+    poly(ctx, saucePts);
+    ctx.fillStyle = color;
+    ctx.fill();
+    for (let i = 0; i < 18; i++) {
+      const [x, y] = spotIn(saucePts, rin * 0.9, rnd);
+      ctx.fillStyle = i % 2 ? shade(color, -0.18) : shade(color, 0.18);
+      ctx.globalAlpha = sauce.id === 'pesto' ? 0.7 : 0.35;
+      blob(ctx, x, y, 0.012 + rnd() * 0.02, rnd, 0.3);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /** The cheese, on the whole pizza or on one half (side -1 or 1). */
+  function drawCheese(ctx, p, cheeseId, under, side, rin, shape) {
+    const cheese = byId(CHEESES, cheeseId);
+    if (!cheese.color) return;
+    const rnd = seededRandom((p.seed || 1) + 23);
+    const baked = !!p.baked;
+    ctx.save();
+    if (side) {
+      ctx.beginPath();
+      ctx.rect(side < 0 ? -1 : 0, -1, 1, 2);
+      ctx.clip();
+    }
+    const innerPts = shapePts(shape, rin);
+    if (cheese.id === 'goat') {
+      for (let i = 0; i < 16; i++) {
+        const [x, y] = spotIn(innerPts, rin * 0.86, rnd);
+        const r = 0.028 + rnd() * 0.022;
+        ctx.fillStyle = 'rgba(80,40,10,0.15)';
+        blob(ctx, x + 0.005, y + 0.007, r, rnd, 0.3);
+        ctx.fill();
+        blob(ctx, x, y, r, rnd, 0.3);
+        fillStroke(ctx, baked ? '#fbf1dc' : cheese.color, 'rgba(160,140,110,0.4)', 0.003);
+        if (baked) {
+          ctx.fillStyle = 'rgba(200,140,60,0.4)';
+          blob(ctx, x - r * 0.2, y - r * 0.2, r * 0.45, rnd, 0.3);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+      return;
+    }
+    const meltPts = wobblePts(shapePts(shape, rin * (baked ? 0.93 : 0.9), 160), 0.06, rnd);
+    poly(ctx, meltPts);
+    const cg = ctx.createRadialGradient(0, -0.1, 0.02, 0, 0, rin);
+    cg.addColorStop(0, shade(cheese.color, baked ? 0.15 : 0.4));
+    cg.addColorStop(1, baked ? shade(cheese.color, -0.06) : cheese.color);
+    fillStroke(ctx, cg, 'rgba(190,140,60,0.35)', 0.004);
+    if (cheese.id === 'four') {
+      const cols = ['#f7c948', '#f3a33e', '#fffaf0', '#f9dc8a'];
+      for (let i = 0; i < 14; i++) {
+        const [x, y] = spotIn(meltPts, rin * 0.8, rnd);
+        ctx.fillStyle = cols[i % cols.length];
+        blob(ctx, x, y, 0.035 + rnd() * 0.035, rnd, 0.35);
+        ctx.fill();
+      }
+    }
+    // A few holes where the sauce peeks through, and toasty spots.
+    for (let i = 0; i < 7; i++) {
+      const [x, y] = spotIn(meltPts, rin * 0.75, rnd);
+      ctx.fillStyle = under;
+      blob(ctx, x, y, 0.012 + rnd() * 0.022, rnd, 0.4);
+      ctx.fill();
+    }
+    const spots = baked ? 30 : 12;
+    for (let i = 0; i < spots; i++) {
+      const [x, y] = spotIn(meltPts, rin * 0.85, rnd);
+      ctx.fillStyle = baked ? 'rgba(196,118,40,0.45)' : 'rgba(214,150,60,0.35)';
+      blob(ctx, x, y, 0.01 + rnd() * (baked ? 0.026 : 0.018), rnd, 0.4);
+      ctx.fill();
+    }
+    if (baked) {
+      // Bubbly melted cheese.
+      for (let i = 0; i < 14; i++) {
+        const [x, y] = spotIn(meltPts, rin * 0.8, rnd);
+        const r = 0.008 + rnd() * 0.014;
+        circle(ctx, x, y, r);
+        fillStroke(ctx, 'rgba(255,250,225,0.8)', 'rgba(190,120,40,0.55)', 0.003);
+      }
+    }
+    ctx.restore();
+  }
+
+  function pizzaBody(ctx, p, opts) {
     const rnd = seededRandom(p.seed || 1);
     const crust = byId(CRUSTS, p.crust);
     const shape = p.shape || 'round';
+    const baked = !!p.baked;
+    const crustColor = baked ? shade(crust.color, -0.13) : crust.color;
     const R = 0.5;
-    if (opts.plate !== false) drawBoard(ctx);
 
     // Shadow, then the crust.
     const outer = shapePts(shape, R);
@@ -334,26 +600,26 @@
     ctx.fill();
     ctx.restore();
     const g = ctx.createRadialGradient(0, -0.08, 0.05, 0, 0, R * 1.02);
-    g.addColorStop(0, shade(crust.color, 0.3));
-    g.addColorStop(0.72, crust.color);
-    g.addColorStop(1, shade(crust.color, -0.22));
+    g.addColorStop(0, shade(crustColor, 0.3));
+    g.addColorStop(0.72, crustColor);
+    g.addColorStop(1, shade(crustColor, baked ? -0.28 : -0.22));
     poly(ctx, outer);
     fillStroke(ctx, g, OUTLINE, 0.006);
 
     const rin = R * (1 - crust.rim);
     const midR = (R + rin) / 2;
     // A puffy, toasty rim.
-    ctx.strokeStyle = 'rgba(255,244,214,0.35)';
+    ctx.strokeStyle = baked ? 'rgba(255,230,180,0.3)' : 'rgba(255,244,214,0.35)';
     ctx.lineWidth = R * crust.rim * 0.32;
     poly(ctx, shapePts(shape, midR - R * crust.rim * 0.12));
     ctx.stroke();
     const ring = shapePts(shape, midR, 90);
-    const spots = crust.flecks ? 60 : 30;
+    const spots = (crust.flecks ? 60 : 30) * (baked ? 2 : 1);
     for (let i = 0; i < spots; i++) {
       const [x, y] = ring[Math.floor(rnd() * ring.length)];
       const f = 1 + (rnd() - 0.5) * crust.rim * 0.9;
-      ctx.fillStyle = crust.flecks && i % 2 ? 'rgba(90,50,20,0.45)' : 'rgba(150,80,20,0.32)';
-      ellipse(ctx, x * f, y * f, 0.004 + rnd() * 0.009, 0.003 + rnd() * 0.005, rnd() * TAU);
+      ctx.fillStyle = crust.flecks && i % 2 ? 'rgba(90,50,20,0.45)' : baked ? 'rgba(110,50,10,0.4)' : 'rgba(150,80,20,0.32)';
+      ellipse(ctx, x * f, y * f, 0.004 + rnd() * (baked ? 0.014 : 0.009), 0.003 + rnd() * 0.006, rnd() * TAU);
       ctx.fill();
     }
     if (crust.stuffed) {
@@ -361,75 +627,123 @@
       const peeks = shapePts(shape, midR, 11);
       for (const [x, y] of peeks) {
         ellipse(ctx, x, y, R * crust.rim * 0.28, R * crust.rim * 0.2, Math.atan2(y, x) + Math.PI / 2);
-        fillStroke(ctx, '#ffe7a0', 'rgba(200,140,40,0.5)', 0.004);
+        fillStroke(ctx, baked ? '#f8d37a' : '#ffe7a0', 'rgba(200,140,40,0.5)', 0.004);
       }
     }
     // The dough inside the rim.
-    const innerPts = shapePts(shape, rin);
-    poly(ctx, innerPts);
-    fillStroke(ctx, shade(crust.color, 0.22), 'rgba(140,80,30,0.25)', 0.005);
+    const dough = shade(crustColor, 0.22);
+    poly(ctx, shapePts(shape, rin));
+    fillStroke(ctx, dough, 'rgba(140,80,30,0.25)', 0.005);
 
-    // Sauce.
-    const sauce = byId(SAUCES, p.sauce);
-    const saucePts = wobblePts(shapePts(shape, rin * 0.97), 0.02, rnd);
-    if (sauce.color) {
-      poly(ctx, saucePts);
-      ctx.fillStyle = sauce.color;
-      ctx.fill();
-      for (let i = 0; i < 18; i++) {
-        const [x, y] = spotIn(saucePts, rin * 0.9, rnd);
-        ctx.fillStyle = i % 2 ? shade(sauce.color, -0.18) : shade(sauce.color, 0.18);
-        ctx.globalAlpha = sauce.id === 'pesto' ? 0.7 : 0.35;
-        blob(ctx, x, y, 0.012 + rnd() * 0.02, rnd, 0.3);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
+    // Sauce and cheese: the same all over, or different on each half.
+    const halves = p.half
+      ? [[-1, p.sauce, p.cheese], [1, p.sauce2 || p.sauce, p.cheese2 || p.cheese]]
+      : [[0, p.sauce, p.cheese]];
+    for (const [side, sauceId] of halves) drawSauce(ctx, p, sauceId, side, rin, shape);
+    for (const [side, sauceId, cheeseId] of halves) {
+      const sauce = byId(SAUCES, sauceId);
+      const under = sauce.color ? (baked ? shade(sauce.color, -0.1) : sauce.color) : dough;
+      drawCheese(ctx, p, cheeseId, under, side, rin, shape);
     }
-    const under = sauce.color || shade(crust.color, 0.22);
-
-    // Cheese.
-    const cheese = byId(CHEESES, p.cheese);
-    if (cheese.id === 'goat') {
-      for (let i = 0; i < 16; i++) {
-        const [x, y] = spotIn(innerPts, rin * 0.86, rnd);
-        const r = 0.028 + rnd() * 0.022;
-        ctx.fillStyle = 'rgba(80,40,10,0.15)';
-        blob(ctx, x + 0.005, y + 0.007, r, rnd, 0.3);
-        ctx.fill();
-        blob(ctx, x, y, r, rnd, 0.3);
-        fillStroke(ctx, cheese.color, 'rgba(160,140,110,0.4)', 0.003);
-      }
-    } else if (cheese.color) {
-      const meltPts = wobblePts(shapePts(shape, rin * 0.9, 160), 0.06, rnd);
-      poly(ctx, meltPts);
-      const cg = ctx.createRadialGradient(0, -0.1, 0.02, 0, 0, rin);
-      cg.addColorStop(0, shade(cheese.color, 0.4));
-      cg.addColorStop(1, cheese.color);
-      fillStroke(ctx, cg, 'rgba(190,140,60,0.35)', 0.004);
-      if (cheese.id === 'four') {
-        const cols = ['#f7c948', '#f3a33e', '#fffaf0', '#f9dc8a'];
-        for (let i = 0; i < 14; i++) {
-          const [x, y] = spotIn(meltPts, rin * 0.8, rnd);
-          ctx.fillStyle = cols[i % cols.length];
-          blob(ctx, x, y, 0.035 + rnd() * 0.035, rnd, 0.35);
-          ctx.fill();
-        }
-      }
-      // A few holes where the sauce peeks through, and toasty spots.
-      for (let i = 0; i < 7; i++) {
-        const [x, y] = spotIn(meltPts, rin * 0.75, rnd);
-        ctx.fillStyle = under;
-        blob(ctx, x, y, 0.012 + rnd() * 0.022, rnd, 0.4);
-        ctx.fill();
-      }
-      for (let i = 0; i < 12; i++) {
-        const [x, y] = spotIn(meltPts, rin * 0.8, rnd);
-        ctx.fillStyle = 'rgba(214,150,60,0.35)';
-        blob(ctx, x, y, 0.01 + rnd() * 0.018, rnd, 0.4);
-        ctx.fill();
-      }
+    if (p.half) {
+      // A little line down the middle where the halves meet.
+      ctx.save();
+      poly(ctx, shapePts(shape, rin * 0.98));
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(120,60,20,0.18)';
+      ctx.lineWidth = 0.006;
+      ctx.setLineDash([0.02, 0.016]);
+      ctx.beginPath();
+      ctx.moveTo(0, -0.5);
+      ctx.lineTo(0, 0.5);
+      ctx.stroke();
+      ctx.restore();
     }
     drawToppings(ctx, 'pizza', p, opts);
+  }
+
+  /** A calzone: a pizza folded in half, with everything hidden inside. */
+  function drawCalzone(ctx, p, opts) {
+    const crust = byId(CRUSTS, p.crust);
+    const baked = !!p.baked;
+    const col = baked ? shade(crust.color, -0.13) : crust.color;
+    const rnd = seededRandom(p.seed || 1);
+    const path = (dx, dy) => {
+      ctx.beginPath();
+      ctx.moveTo(-0.52 + dx, -0.12 + dy);
+      ctx.quadraticCurveTo(dx, -0.24 + dy, 0.52 + dx, -0.12 + dy);
+      ctx.ellipse(dx, -0.12 + dy, 0.52, 0.5, 0, 0, Math.PI);
+      ctx.closePath();
+    };
+    ctx.fillStyle = 'rgba(70,30,10,0.2)';
+    path(0.012, 0.022);
+    ctx.fill();
+    const g = ctx.createRadialGradient(-0.05, 0.02, 0.05, 0, 0.05, 0.55);
+    g.addColorStop(0, shade(col, 0.32));
+    g.addColorStop(0.7, col);
+    g.addColorStop(1, shade(col, -0.25));
+    path(0, 0);
+    fillStroke(ctx, g, OUTLINE, 0.006);
+    // A little of the filling peeks out of the edge.
+    const sauce = byId(SAUCES, p.sauce);
+    const cheese = byId(CHEESES, p.cheese);
+    for (let i = 0; i < 5; i++) {
+      const a = 0.35 + (i / 4) * (Math.PI - 0.7);
+      const x = Math.cos(a) * 0.47;
+      const y = -0.12 + Math.sin(a) * 0.45;
+      ctx.fillStyle = i % 2 && cheese.color ? cheese.color : sauce.color || '#f5e6c0';
+      blob(ctx, x, y, 0.018, rnd, 0.3);
+      ctx.fill();
+    }
+    // Crimped edge.
+    ctx.strokeStyle = shade(col, -0.3);
+    ctx.lineWidth = 0.008;
+    ctx.lineCap = 'round';
+    for (let i = 0; i <= 22; i++) {
+      const a = 0.06 + (i / 22) * (Math.PI - 0.12);
+      const x1 = Math.cos(a) * 0.5;
+      const y1 = -0.12 + Math.sin(a) * 0.48;
+      const x2 = Math.cos(a) * 0.43;
+      const y2 = -0.12 + Math.sin(a) * 0.41;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+    // Puffy top, toasty spots and little air holes.
+    shine(ctx, -0.12, -0.02, 0.22, 0.08, baked ? 0.2 : 0.28);
+    for (let i = 0; i < (baked ? 40 : 18); i++) {
+      const a = rnd() * Math.PI;
+      const d = Math.sqrt(rnd()) * 0.4;
+      ctx.fillStyle = baked ? 'rgba(110,50,10,0.38)' : 'rgba(150,80,20,0.28)';
+      ellipse(ctx, Math.cos(a) * d, -0.1 + Math.sin(a) * d * 0.95, 0.005 + rnd() * 0.012, 0.004 + rnd() * 0.006, rnd() * TAU);
+      ctx.fill();
+    }
+    ctx.strokeStyle = shade(col, -0.35);
+    ctx.lineWidth = 0.01;
+    for (const x of [-0.12, 0, 0.12]) {
+      ctx.beginPath();
+      ctx.moveTo(x - 0.02, 0.04);
+      ctx.lineTo(x + 0.02, 0.08);
+      ctx.stroke();
+    }
+    if (baked) {
+      // Wisps of steam.
+      const t = opts.time || 0;
+      ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+      ctx.lineWidth = 0.012;
+      for (const x of [-0.1, 0.05, 0.18]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 12; i++) {
+          const u = i / 12;
+          const px = x + Math.sin(u * 6 + t * 2 + x * 9) * 0.025;
+          const py = -0.26 - u * 0.24;
+          if (i) ctx.lineTo(px, py);
+          else ctx.moveTo(px, py);
+        }
+        ctx.stroke();
+      }
+    }
   }
 
   // ---------- salad ----------
@@ -585,6 +899,65 @@
     ctx.restore();
   }
 
+  /** Bread on the side, resting on the rim of the bowl. */
+  function drawBread(ctx, kind) {
+    if (!kind || kind === 'none') return;
+    ctx.save();
+    ctx.translate(0.42, 0.43);
+    if (kind !== 'stick') ctx.scale(1.5, 1.5);
+    ctx.fillStyle = 'rgba(60,30,10,0.2)';
+    if (kind === 'stick') {
+      ctx.rotate(-0.75);
+      ctx.beginPath();
+      ctx.roundRect(-0.26, -0.022, 0.52, 0.06, 0.03);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(-0.27, -0.035, 0.54, 0.06, 0.03);
+      const g = ctx.createLinearGradient(0, -0.035, 0, 0.025);
+      g.addColorStop(0, '#f2c47c');
+      g.addColorStop(1, '#c98a40');
+      fillStroke(ctx, g, 'rgba(110,60,20,0.6)', 0.005);
+      ctx.fillStyle = '#fff6e0';
+      for (let i = 0; i < 9; i++) {
+        ellipse(ctx, -0.22 + i * 0.055, -0.012 + (i % 2) * 0.012, 0.006, 0.003, 0.3);
+        ctx.fill();
+      }
+    } else if (kind === 'roll') {
+      ellipse(ctx, 0.01, 0.02, 0.11, 0.09);
+      ctx.fill();
+      ellipse(ctx, 0, 0, 0.11, 0.09);
+      const g = ctx.createRadialGradient(-0.03, -0.03, 0.01, 0, 0, 0.12);
+      g.addColorStop(0, '#f6cf8c');
+      g.addColorStop(1, '#c4813a');
+      fillStroke(ctx, g, 'rgba(110,60,20,0.6)', 0.005);
+      ctx.strokeStyle = 'rgba(255,235,200,0.8)';
+      ctx.lineWidth = 0.012;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-0.06, -0.01);
+      ctx.quadraticCurveTo(0, -0.04, 0.06, -0.01);
+      ctx.stroke();
+    } else {
+      // A garlic knot: a twist of dough, shiny with butter and sprinkled with parsley.
+      ellipse(ctx, 0.012, 0.02, 0.1, 0.08);
+      ctx.fill();
+      for (const [x, y, rx, ry, r] of [[-0.03, 0.01, 0.07, 0.045, 0.5], [0.03, -0.005, 0.07, 0.045, -0.5], [0, 0.03, 0.06, 0.04, 0.1]]) {
+        ellipse(ctx, x, y, rx, ry, r);
+        const g = ctx.createRadialGradient(x - 0.02, y - 0.02, 0.005, x, y, 0.08);
+        g.addColorStop(0, '#f8d898');
+        g.addColorStop(1, '#cf9147');
+        fillStroke(ctx, g, 'rgba(110,60,20,0.55)', 0.004);
+      }
+      ctx.fillStyle = '#3f8a2a';
+      for (const [x, y] of [[-0.04, 0], [0.02, -0.02], [0.04, 0.01], [-0.01, 0.03], [0.01, 0.005], [-0.03, -0.02]]) {
+        ellipse(ctx, x, y, 0.006, 0.004, x * 30);
+        ctx.fill();
+      }
+      shine(ctx, -0.02, -0.02, 0.025, 0.012, 0.55);
+    }
+    ctx.restore();
+  }
+
   function drawSalad(ctx, s, opts) {
     opts = opts || {};
     const rnd = seededRandom(s.seed || 1);
@@ -592,6 +965,7 @@
     drawGreens(ctx, s, rnd);
     drawDressing(ctx, s, rnd);
     drawToppings(ctx, 'salad', s, opts);
+    drawBread(ctx, s.bread);
   }
 
   // ---------- dessert ----------
@@ -781,6 +1155,24 @@
 
   function drawDessert(ctx, d, opts) {
     opts = opts || {};
+    const kind = d.kind || 'gelato';
+    if (kind !== 'gelato') {
+      const rnd = seededRandom(d.seed || 1);
+      if (kind === 'fruit') drawFruitCup(ctx, rnd);
+      else {
+        // Plated desserts are small: draw them bigger.
+        ctx.save();
+        ctx.translate(0, -0.13);
+        ctx.scale(1.27, 1.27);
+        if (kind === 'cake') drawCakeSlice(ctx, d, rnd);
+        else if (kind === 'tiramisu') drawTiramisu(ctx, rnd);
+        else if (kind === 'cannoli') drawCannoli(ctx, d, rnd);
+        else drawBigCookie(ctx, d, rnd);
+        ctx.restore();
+      }
+      drawToppings(ctx, 'dessert', d, opts);
+      return;
+    }
     const rnd = seededRandom(d.seed || 1);
     const container = d.container || 'cone';
     const scoops = (d.scoops && d.scoops.length ? d.scoops : ['vanilla']).slice(0, 3);
@@ -802,6 +1194,421 @@
       drawDessertSauce(ctx, x, y, sauce.color, rnd);
     }
     drawToppings(ctx, 'dessert', d, opts);
+  }
+
+  // ---------- more desserts ----------
+
+  function drawPlate(ctx, y, rx) {
+    ctx.fillStyle = 'rgba(60,30,20,0.15)';
+    ellipse(ctx, 0.01, y + 0.03, rx, rx * 0.22);
+    ctx.fill();
+    ellipse(ctx, 0, y, rx, rx * 0.22);
+    fillStroke(ctx, '#ffffff', 'rgba(120,110,120,0.45)', 0.006);
+    ellipse(ctx, 0, y - 0.005, rx * 0.68, rx * 0.13);
+    ctx.strokeStyle = 'rgba(140,130,150,0.35)';
+    ctx.lineWidth = 0.005;
+    ctx.stroke();
+  }
+
+  function face(ctx, pts, fill, stroke) {
+    poly(ctx, pts);
+    fillStroke(ctx, fill, stroke || 'rgba(70,35,25,0.4)', 0.006);
+  }
+
+  /** A slice of layer cake, seen from the side. */
+  function drawCakeSlice(ctx, d, rnd) {
+    drawPlate(ctx, 0.5, 0.44);
+    const cake = byId(CAKE_FLAVORS, d.cake);
+    const frost = d.frosting || '#fff6e6';
+    const A = [-0.34, -0.06]; // top, back, front
+    const B = [0.32, 0.1]; // top, tip
+    const C = [-0.2, -0.2]; // top, back, behind
+    const h = 0.38;
+    const down = (p) => [p[0], p[1] + h];
+    // The frosted back of the slice.
+    face(ctx, [C, A, down(A), down(C)], shade(frost, -0.08));
+    // The cut side, with layers of cake and frosting.
+    const side = [A, B, down(B), down(A)];
+    face(ctx, side, cake.color);
+    ctx.save();
+    poly(ctx, side);
+    ctx.clip();
+    ctx.lineWidth = 0.035;
+    ctx.strokeStyle = frost;
+    for (const f of [0.36, 0.68]) {
+      ctx.beginPath();
+      ctx.moveTo(A[0], A[1] + h * f);
+      ctx.lineTo(B[0], B[1] + h * f);
+      ctx.stroke();
+    }
+    ctx.fillStyle = shade(cake.color, -0.15);
+    for (let i = 0; i < 40; i++) {
+      const u = rnd();
+      const v = rnd();
+      const x = A[0] + (B[0] - A[0]) * u;
+      const y = A[1] + (B[1] - A[1]) * u + h * v;
+      circle(ctx, x, y, 0.004 + rnd() * 0.003);
+      ctx.fill();
+    }
+    ctx.restore();
+    // Frosting on top, with a wavy edge and a row of swirls along the back.
+    face(ctx, [A, B, C], frost);
+    ctx.fillStyle = frost;
+    ctx.beginPath();
+    for (let i = 0; i <= 12; i++) {
+      const u = i / 12;
+      const x = A[0] + (B[0] - A[0]) * u;
+      const y = A[1] + (B[1] - A[1]) * u + 0.018 + Math.abs(Math.sin(u * Math.PI * 6)) * 0.02;
+      if (i) ctx.lineTo(x, y);
+      else ctx.moveTo(x, y - 0.02);
+    }
+    ctx.lineTo(B[0], B[1] - 0.01);
+    ctx.closePath();
+    ctx.fill();
+    for (let i = 0; i < 4; i++) {
+      const u = 0.12 + i * 0.25;
+      const x = A[0] + (C[0] - A[0]) * u;
+      const y = A[1] + (C[1] - A[1]) * u - 0.015;
+      ellipse(ctx, x, y, 0.035, 0.022);
+      fillStroke(ctx, shade(frost, 0.15), 'rgba(70,35,25,0.3)', 0.004);
+      ellipse(ctx, x, y - 0.02, 0.02, 0.014);
+      fillStroke(ctx, shade(frost, 0.25), 'rgba(70,35,25,0.3)', 0.004);
+    }
+  }
+
+  function drawTiramisu(ctx, rnd) {
+    drawPlate(ctx, 0.5, 0.44);
+    const L = -0.3;
+    const R = 0.26;
+    const top = 0.02;
+    const h = 0.42;
+    const off = [0.1, -0.1]; // depth
+    // Right side, then the front with its layers, then the cocoa top.
+    face(ctx, [[R, top], [R + off[0], top + off[1]], [R + off[0], top + off[1] + h], [R, top + h]], '#e9d6b4');
+    const front = [[L, top], [R, top], [R, top + h], [L, top + h]];
+    face(ctx, front, '#fbf0d9');
+    ctx.save();
+    poly(ctx, front);
+    ctx.clip();
+    for (const [y0, y1] of [[top + 0.06, top + 0.15], [top + 0.25, top + 0.34]]) {
+      ctx.fillStyle = '#c98b4f';
+      ctx.fillRect(L, y0, R - L, y1 - y0);
+      ctx.fillStyle = 'rgba(110,60,25,0.35)';
+      for (let i = 0; i < 18; i++) {
+        circle(ctx, L + rnd() * (R - L), y0 + rnd() * (y1 - y0), 0.004 + rnd() * 0.004);
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = '#6b3a1f';
+    ctx.fillRect(L, top, R - L, 0.025);
+    ctx.restore();
+    const topFace = [[L, top], [R, top], [R + off[0], top + off[1]], [L + off[0], top + off[1]]];
+    face(ctx, topFace, '#6b3a1f');
+    ctx.fillStyle = 'rgba(160,100,60,0.6)';
+    for (let i = 0; i < 40; i++) {
+      const u = rnd();
+      const v = rnd();
+      circle(ctx, L + u * (R - L) + v * off[0], top + v * off[1], 0.003 + rnd() * 0.003);
+      ctx.fill();
+    }
+  }
+
+  function drawCannoli(ctx, d, rnd) {
+    drawPlate(ctx, 0.5, 0.44);
+    const ends = byId(CANNOLI_ENDS, d.ends);
+    ctx.save();
+    ctx.translate(0, 0.3);
+    ctx.rotate(-0.25);
+    // Creamy filling at both ends.
+    for (const x of [-0.34, 0.34]) {
+      ellipse(ctx, x, 0, 0.07, 0.1);
+      fillStroke(ctx, '#fffaf0', 'rgba(150,130,110,0.5)', 0.005);
+      for (let i = 0; i < 9; i++) {
+        const a = rnd() * TAU;
+        const r = Math.sqrt(rnd()) * 0.075;
+        const px = x + Math.cos(a) * r * 0.75;
+        const py = Math.sin(a) * r;
+        if (ends.id === 'pistachio') {
+          ctx.fillStyle = '#7fae4a';
+          blob(ctx, px, py, 0.01, rnd, 0.3);
+        } else if (ends.id === 'cherry') {
+          ctx.fillStyle = '#d6243f';
+          circle(ctx, px, py, 0.01);
+        } else {
+          ctx.fillStyle = '#3e2416';
+          ellipse(ctx, px, py, 0.009, 0.007, rnd());
+        }
+        ctx.fill();
+      }
+    }
+    // The crispy shell.
+    ctx.beginPath();
+    ctx.moveTo(-0.32, -0.085);
+    ctx.lineTo(0.32, -0.085);
+    ctx.quadraticCurveTo(0.27, 0, 0.32, 0.085);
+    ctx.lineTo(-0.32, 0.085);
+    ctx.quadraticCurveTo(-0.37, 0, -0.32, -0.085);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, -0.085, 0, 0.085);
+    g.addColorStop(0, '#f0bd6e');
+    g.addColorStop(0.5, '#d9964a');
+    g.addColorStop(1, '#a8682c');
+    fillStroke(ctx, g, 'rgba(100,50,15,0.6)', 0.006);
+    ctx.fillStyle = 'rgba(255,230,180,0.5)';
+    for (let i = 0; i < 26; i++) {
+      ellipse(ctx, -0.3 + rnd() * 0.58, -0.07 + rnd() * 0.12, 0.01 + rnd() * 0.01, 0.006, rnd());
+      ctx.fill();
+    }
+    ctx.restore();
+    // A dusting of sugar.
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    for (let i = 0; i < 40; i++) {
+      circle(ctx, -0.36 + rnd() * 0.72, 0.18 + rnd() * 0.18 - (rnd() - 0.5) * 0.1, 0.003 + rnd() * 0.003);
+      ctx.fill();
+    }
+  }
+
+  function drawBigCookie(ctx, d, rnd) {
+    drawPlate(ctx, 0.42, 0.46);
+    const c = byId(COOKIES, d.cookie);
+    ctx.fillStyle = 'rgba(60,30,10,0.2)';
+    ellipse(ctx, 0.012, 0.27, 0.34, 0.16);
+    ctx.fill();
+    // The edge, then the top.
+    ellipse(ctx, 0, 0.27, 0.34, 0.16);
+    fillStroke(ctx, shade(c.color, -0.22), 'rgba(80,40,10,0.5)', 0.006);
+    ctx.save();
+    ctx.translate(0, 0.23);
+    ctx.scale(1, 0.46);
+    blob(ctx, 0, 0, 0.33, rnd, 0.06);
+    const g = ctx.createRadialGradient(-0.08, -0.08, 0.02, 0, 0, 0.36);
+    g.addColorStop(0, shade(c.color, 0.25));
+    g.addColorStop(1, c.color);
+    fillStroke(ctx, g, 'rgba(80,40,10,0.45)', 0.008);
+    for (let i = 0; i < 26; i++) {
+      const a = rnd() * TAU;
+      const r = Math.sqrt(rnd()) * 0.28;
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      if (c.id === 'sugar') {
+        ctx.fillStyle = RAINBOW[i % RAINBOW.length];
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rnd() * TAU);
+        ctx.fillRect(-0.016, -0.007, 0.032, 0.014);
+        ctx.restore();
+      } else if (c.id === 'oatmeal') {
+        ctx.fillStyle = i % 3 ? 'rgba(240,215,160,0.9)' : '#5a2a3a';
+        ellipse(ctx, x, y, i % 3 ? 0.018 : 0.014, 0.01, rnd() * TAU);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = c.chips;
+        blob(ctx, x, y, 0.018 + rnd() * 0.01, rnd, 0.3);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawFruitCup(ctx, rnd) {
+    drawGlassBack(ctx);
+    // A heap of fruit, poking out of the top of the glass.
+    const pieces = [];
+    for (let i = 0; i < 34; i++) {
+      const a = Math.PI + rnd() * Math.PI;
+      const r = Math.sqrt(rnd());
+      pieces.push([Math.cos(a) * 0.28 * r, 0.1 + Math.sin(a) * 0.22 * r, i]);
+    }
+    pieces.sort((p, q) => p[1] - q[1]);
+    for (const [x, y, i] of pieces) {
+      const kind = i % 5;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rnd() * TAU);
+      if (kind === 0) {
+        // Kiwi.
+        circle(ctx, 0, 0, 0.045);
+        fillStroke(ctx, '#8cc63f', 'rgba(80,60,20,0.6)', 0.005);
+        circle(ctx, 0, 0, 0.014);
+        ctx.fillStyle = '#f3f7d0';
+        ctx.fill();
+        ctx.fillStyle = '#2a2a1a';
+        for (let k = 0; k < 8; k++) {
+          const b = (k / 8) * TAU;
+          circle(ctx, Math.cos(b) * 0.025, Math.sin(b) * 0.025, 0.003);
+          ctx.fill();
+        }
+      } else if (kind === 1) {
+        DRAW.berry(ctx, rnd);
+      } else if (kind === 2) {
+        // Orange piece.
+        ctx.beginPath();
+        ctx.arc(0, 0.02, 0.045, Math.PI, 0);
+        ctx.closePath();
+        fillStroke(ctx, '#ffa53a', 'rgba(170,90,10,0.6)', 0.005);
+      } else if (kind === 3) {
+        circle(ctx, 0, 0, 0.022);
+        fillStroke(ctx, '#3d4a9c', 'rgba(20,20,60,0.6)', 0.004);
+      } else {
+        // Grape.
+        ellipse(ctx, 0, 0, 0.03, 0.024);
+        fillStroke(ctx, '#9bcf55', 'rgba(60,90,20,0.6)', 0.004);
+        shine(ctx, -0.01, -0.008, 0.008, 0.004, 0.6);
+      }
+      ctx.restore();
+    }
+    drawGlassFront(ctx);
+  }
+
+  // ---------- drinks ----------
+
+  // A glass: top y -0.36, bottom y 0.58.
+  function glassPath(ctx, inset) {
+    const i = inset || 0;
+    ctx.beginPath();
+    ctx.moveTo(-0.25 + i, -0.36 + i * 0.5);
+    ctx.lineTo(0.25 - i, -0.36 + i * 0.5);
+    ctx.lineTo(0.2 - i, 0.56 - i);
+    ctx.quadraticCurveTo(0, 0.6 - i, -0.2 + i, 0.56 - i);
+    ctx.closePath();
+  }
+
+  function drawStraw(ctx, color, mug) {
+    if (!color || color === 'none') return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(mug ? 0.0 : 0.02, mug ? 0.05 : 0.35);
+    ctx.lineTo(0.2, -0.66);
+    ctx.lineWidth = 0.045;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(60,30,20,0.3)';
+    ctx.stroke();
+    ctx.lineWidth = 0.036;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+    ctx.setLineDash([0.035, 0.05]);
+    ctx.lineWidth = 0.034;
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawDrink(ctx, d, opts) {
+    opts = opts || {};
+    const rnd = seededRandom(d.seed || 1);
+    const kind = byId(DRINKS, d.kind);
+    const t = opts.time || 0;
+    ctx.fillStyle = 'rgba(60,30,20,0.16)';
+    ellipse(ctx, 0.01, 0.6, 0.26, 0.035);
+    ctx.fill();
+
+    if (kind.id === 'cocoa') {
+      // A mug of hot chocolate.
+      ctx.lineWidth = 0.05;
+      ctx.strokeStyle = shade(d.mug || '#ef476f', -0.1);
+      ctx.beginPath();
+      ctx.ellipse(0.29, 0.22, 0.1, 0.13, 0, -Math.PI / 2, Math.PI / 2);
+      ctx.stroke();
+      const mug = d.mug || '#ef476f';
+      ctx.beginPath();
+      ctx.moveTo(-0.28, -0.08);
+      ctx.lineTo(0.28, -0.08);
+      ctx.lineTo(0.27, 0.52);
+      ctx.quadraticCurveTo(0, 0.6, -0.27, 0.52);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(-0.28, 0, 0.28, 0);
+      g.addColorStop(0, shade(mug, 0.3));
+      g.addColorStop(0.6, mug);
+      g.addColorStop(1, shade(mug, -0.2));
+      fillStroke(ctx, g, 'rgba(60,30,30,0.4)', 0.007);
+      ellipse(ctx, 0, -0.08, 0.28, 0.05);
+      fillStroke(ctx, shade(mug, -0.15), 'rgba(60,30,30,0.4)', 0.006);
+      ellipse(ctx, 0, -0.07, 0.25, 0.038);
+      ctx.fillStyle = '#6b3a22';
+      ctx.fill();
+      shine(ctx, -0.18, 0.15, 0.03, 0.12, 0.35);
+      drawStraw(ctx, d.straw, true);
+      // Steam.
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+      ctx.lineWidth = 0.014;
+      ctx.lineCap = 'round';
+      for (const x of [-0.1, 0.02, 0.13]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 12; i++) {
+          const u = i / 12;
+          const px = x + Math.sin(u * 6 + t * 2 + x * 9) * 0.025;
+          const py = -0.14 - u * 0.3;
+          if (i) ctx.lineTo(px, py);
+          else ctx.moveTo(px, py);
+        }
+        ctx.stroke();
+      }
+      drawToppings(ctx, 'drink', d, opts);
+      return;
+    }
+
+    const liquid = kind.id === 'milkshake' ? byId(SHAKE_FLAVORS, d.flavor).color : kind.color;
+    const top = kind.id === 'milkshake' ? -0.3 : -0.22; // the top of the drink
+    // The glass behind, then the drink.
+    glassPath(ctx);
+    fillStroke(ctx, 'rgba(225,242,255,0.5)', null);
+    drawStraw(ctx, d.straw, false);
+    ctx.save();
+    glassPath(ctx, 0.018);
+    ctx.clip();
+    const lg = ctx.createLinearGradient(0, top, 0, 0.6);
+    lg.addColorStop(0, shade(liquid, 0.25));
+    lg.addColorStop(1, shade(liquid, -0.12));
+    ctx.fillStyle = lg;
+    ctx.fillRect(-0.3, top, 0.6, 1);
+    ellipse(ctx, 0, top, 0.24, 0.025);
+    ctx.fillStyle = shade(liquid, 0.35);
+    ctx.fill();
+    if (kind.ice) {
+      for (const [x, y, r] of [[-0.1, top + 0.08, 0.3], [0.09, top + 0.12, -0.4], [-0.02, top + 0.24, 0.1]]) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(r);
+        ctx.beginPath();
+        ctx.roundRect(-0.055, -0.05, 0.11, 0.1, 0.015);
+        fillStroke(ctx, 'rgba(255,255,255,0.38)', 'rgba(255,255,255,0.7)', 0.005);
+        ctx.restore();
+      }
+    }
+    if (kind.bubbles) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 0.004;
+      for (let i = 0; i < 16; i++) {
+        const x = -0.17 + rnd() * 0.34;
+        const speed = 0.08 + rnd() * 0.08;
+        const y = 0.55 - (((t * speed + rnd()) % 1) * (0.55 - top));
+        circle(ctx, x, y, 0.008 + rnd() * 0.006);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    if (kind.id === 'milkshake') {
+      // A cloud of cream on top.
+      for (const [x, y, r] of [[-0.14, -0.36, 0.09], [0.12, -0.37, 0.09], [0, -0.4, 0.11], [-0.05, -0.5, 0.08], [0.06, -0.52, 0.07], [0, -0.6, 0.05]]) {
+        circle(ctx, x, y, r);
+        fillStroke(ctx, '#fffdf8', 'rgba(150,130,120,0.4)', 0.005);
+      }
+    }
+    // The front of the glass.
+    glassPath(ctx);
+    fillStroke(ctx, 'rgba(225,242,255,0.18)', 'rgba(110,140,165,0.7)', 0.007);
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+    ctx.lineWidth = 0.02;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-0.19, -0.28);
+    ctx.lineTo(-0.155, 0.45);
+    ctx.stroke();
+    ellipse(ctx, 0, -0.36, 0.25, 0.03);
+    ctx.strokeStyle = 'rgba(110,140,165,0.6)';
+    ctx.lineWidth = 0.006;
+    ctx.stroke();
+    drawToppings(ctx, 'drink', d, opts);
   }
 
   // ---------- toppings ----------
@@ -982,6 +1789,133 @@
       circle(ctx, Math.cos(a) * 0.012, Math.sin(a) * 0.012, 0.004);
       ctx.fill();
     }
+  };
+
+  DRAW.chicken = (ctx, rnd) => {
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * TAU + rnd();
+      blob(ctx, Math.cos(a) * 0.024, Math.sin(a) * 0.024, 0.022 + rnd() * 0.006, rnd, 0.25);
+      fillStroke(ctx, '#f1d9b0', 'rgba(150,100,50,0.6)', 0.003);
+      ctx.strokeStyle = 'rgba(190,130,60,0.6)';
+      ctx.lineWidth = 0.004;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 0.024 - 0.01, Math.sin(a) * 0.024);
+      ctx.lineTo(Math.cos(a) * 0.024 + 0.01, Math.sin(a) * 0.024 - 0.006);
+      ctx.stroke();
+    }
+  };
+
+  DRAW.spinach = (ctx) => {
+    for (const [x, y, r] of [[-0.018, 0, -0.5], [0.02, 0.008, 0.7]]) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(r);
+      ctx.beginPath();
+      ctx.moveTo(0, 0.035);
+      ctx.bezierCurveTo(-0.035, 0.01, -0.025, -0.04, 0, -0.045);
+      ctx.bezierCurveTo(0.025, -0.04, 0.035, 0.01, 0, 0.035);
+      fillStroke(ctx, '#2d6f34', 'rgba(15,45,15,0.6)', 0.003);
+      ctx.strokeStyle = 'rgba(190,230,170,0.6)';
+      ctx.lineWidth = 0.003;
+      ctx.beginPath();
+      ctx.moveTo(0, 0.03);
+      ctx.lineTo(0, -0.035);
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  DRAW.friedegg = (ctx, rnd) => {
+    blob(ctx, 0, 0, 0.062, rnd, 0.22);
+    fillStroke(ctx, '#fffdf6', 'rgba(170,150,120,0.5)', 0.004);
+    circle(ctx, 0.006, -0.004, 0.026);
+    const g = ctx.createRadialGradient(0, -0.01, 0.004, 0.006, -0.004, 0.026);
+    g.addColorStop(0, '#ffd55a');
+    g.addColorStop(1, '#f5a623');
+    fillStroke(ctx, g, 'rgba(190,120,20,0.5)', 0.003);
+    shine(ctx, -0.004, -0.014, 0.008, 0.004, 0.7);
+  };
+
+  DRAW.anchovy = (ctx) => {
+    ctx.beginPath();
+    ctx.moveTo(-0.06, 0);
+    ctx.quadraticCurveTo(-0.01, -0.022, 0.05, -0.004);
+    ctx.lineTo(0.068, -0.016);
+    ctx.lineTo(0.064, 0.012);
+    ctx.lineTo(0.05, 0.004);
+    ctx.quadraticCurveTo(-0.01, 0.022, -0.06, 0);
+    ctx.closePath();
+    fillStroke(ctx, '#8a6d5c', 'rgba(60,40,30,0.6)', 0.003);
+    ctx.strokeStyle = 'rgba(220,215,225,0.8)';
+    ctx.lineWidth = 0.004;
+    ctx.beginPath();
+    ctx.moveTo(-0.05, 0);
+    ctx.quadraticCurveTo(0, -0.01, 0.045, 0);
+    ctx.stroke();
+  };
+
+  DRAW.redpepper = (ctx) => {
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#c92a2a';
+    ctx.lineWidth = 0.024;
+    ctx.beginPath();
+    ctx.arc(0, 0.03, 0.05, -Math.PI * 0.9, -Math.PI * 0.1);
+    ctx.stroke();
+    ctx.strokeStyle = '#f06a5a';
+    ctx.lineWidth = 0.009;
+    ctx.stroke();
+  };
+
+  DRAW.parmesan = (ctx, rnd) => {
+    for (let i = 0; i < 14; i++) {
+      const a = rnd() * TAU;
+      const d = Math.sqrt(rnd()) * 0.055;
+      ctx.save();
+      ctx.translate(Math.cos(a) * d, Math.sin(a) * d);
+      ctx.rotate(rnd() * TAU);
+      ctx.beginPath();
+      ctx.moveTo(-0.008, -0.004);
+      ctx.lineTo(0.009, -0.006);
+      ctx.lineTo(0.006, 0.006);
+      ctx.lineTo(-0.007, 0.005);
+      ctx.closePath();
+      fillStroke(ctx, '#fff6dc', 'rgba(170,150,100,0.6)', 0.002);
+      ctx.restore();
+    }
+  };
+
+  DRAW.oregano = (ctx, rnd) => {
+    for (let i = 0; i < 22; i++) {
+      const a = rnd() * TAU;
+      const d = Math.sqrt(rnd()) * 0.055;
+      ctx.fillStyle = i % 3 ? '#4f7a2a' : '#6d9a3a';
+      ellipse(ctx, Math.cos(a) * d, Math.sin(a) * d, 0.004 + rnd() * 0.004, 0.003, rnd() * TAU);
+      ctx.fill();
+    }
+  };
+
+  DRAW.letter = (ctx, rnd, time, t) => {
+    // Canvas text is drawn large and scaled down, because tiny font sizes render badly.
+    const ink = byId(INKS, t.ink);
+    const ch = t.ch || 'A';
+    ctx.scale(0.001, 0.001);
+    ctx.font = '900 100px ui-rounded, "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 16;
+    ctx.strokeStyle = 'rgba(60,25,10,0.4)';
+    ctx.strokeText(ch, 0, 6);
+    ctx.fillStyle = ink.color;
+    ctx.fillText(ch, 0, 6);
+    ctx.save();
+    ctx.globalAlpha = 0.3;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.rect(-80, -50, 160, 34);
+    ctx.clip();
+    ctx.fillText(ch, 0, 6);
+    ctx.restore();
   };
 
   // --- salad ---
@@ -1342,6 +2276,83 @@
     ctx.restore();
   };
 
+  // --- drinks ---
+
+  DRAW.lemon = (ctx) => {
+    ctx.beginPath();
+    ctx.arc(0, 0.02, 0.06, Math.PI, 0);
+    ctx.closePath();
+    fillStroke(ctx, '#ffe14d', 'rgba(170,130,10,0.7)', 0.005);
+    ctx.beginPath();
+    ctx.arc(0, 0.02, 0.048, Math.PI, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#fff4a8';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(240,200,60,0.9)';
+    ctx.lineWidth = 0.004;
+    for (let i = 1; i < 5; i++) {
+      const a = Math.PI + (i / 5) * Math.PI;
+      ctx.beginPath();
+      ctx.moveTo(0, 0.02);
+      ctx.lineTo(Math.cos(a) * 0.046, 0.02 + Math.sin(a) * 0.046);
+      ctx.stroke();
+    }
+  };
+
+  DRAW.orangeslice = (ctx) => {
+    ctx.beginPath();
+    ctx.arc(0, 0.02, 0.062, Math.PI, 0);
+    ctx.closePath();
+    fillStroke(ctx, '#ff9a2e', 'rgba(170,80,10,0.7)', 0.005);
+    ctx.beginPath();
+    ctx.arc(0, 0.02, 0.05, Math.PI, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#ffc56a';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,240,200,0.9)';
+    ctx.lineWidth = 0.004;
+    for (let i = 1; i < 5; i++) {
+      const a = Math.PI + (i / 5) * Math.PI;
+      ctx.beginPath();
+      ctx.moveTo(0, 0.02);
+      ctx.lineTo(Math.cos(a) * 0.048, 0.02 + Math.sin(a) * 0.048);
+      ctx.stroke();
+    }
+  };
+
+  DRAW.umbrella = (ctx) => {
+    ctx.strokeStyle = '#b98b5a';
+    ctx.lineWidth = 0.008;
+    ctx.beginPath();
+    ctx.moveTo(0, -0.06);
+    ctx.lineTo(0.03, 0.08);
+    ctx.stroke();
+    const cols = ['#ff5d73', '#ffd23f', '#4d96ff', '#5cc96b'];
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, -0.13);
+      ctx.arc(0, -0.06, 0.09, Math.PI + (i / 4) * Math.PI, Math.PI + ((i + 1) / 4) * Math.PI);
+      ctx.closePath();
+      fillStroke(ctx, cols[i], 'rgba(60,30,30,0.35)', 0.003);
+    }
+  };
+
+  DRAW.ice = (ctx) => {
+    ctx.beginPath();
+    ctx.roundRect(-0.045, -0.045, 0.09, 0.09, 0.016);
+    fillStroke(ctx, 'rgba(220,240,255,0.75)', 'rgba(140,180,210,0.9)', 0.005);
+    shine(ctx, -0.018, -0.02, 0.016, 0.008, 0.85);
+  };
+
+  DRAW.marshmallow = (ctx) => {
+    ctx.beginPath();
+    ctx.roundRect(-0.04, -0.035, 0.08, 0.07, 0.022);
+    fillStroke(ctx, '#fffdf8', 'rgba(160,140,140,0.6)', 0.004);
+    ctx.beginPath();
+    ctx.roundRect(0.0, -0.03, 0.065, 0.06, 0.02);
+    fillStroke(ctx, '#ffd9e6', 'rgba(170,120,140,0.6)', 0.004);
+  };
+
   function toppingInfo(dish, type) {
     return (TOPPING_BY_ID[dish] || {})[type] || { r: 0.05, cy: 0 };
   }
@@ -1374,7 +2385,8 @@
 
   /** Draw any dish. opts: { time, plate (default true), toppings (default true), toppingScale(t) } */
   function drawDish(ctx, item, opts) {
-    if (item.dish === 'salad') drawSalad(ctx, item, opts);
+    if (item.dish === 'drink') drawDrink(ctx, item, opts);
+    else if (item.dish === 'salad') drawSalad(ctx, item, opts);
     else if (item.dish === 'dessert') drawDessert(ctx, item, opts);
     else drawPizza(ctx, item, opts);
   }
@@ -1384,14 +2396,22 @@
     DISHES,
     CRUSTS,
     SHAPES,
+    INKS,
     SAUCES,
     CHEESES,
     BOWL_PATTERNS,
     GREENS,
+    BREADS,
     DRESSINGS,
     CONTAINERS,
     FLAVORS,
     DESSERT_SAUCES,
+    DESSERT_KINDS,
+    CAKE_FLAVORS,
+    CANNOLI_ENDS,
+    COOKIES,
+    DRINKS,
+    SHAKE_FLAVORS,
     TOPPINGS,
     TOPPING_BY_ID,
     BOUNDS,

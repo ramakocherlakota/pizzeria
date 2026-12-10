@@ -30,13 +30,46 @@
 
   // The tabs for each dish: [page, icon, label].
   const TABS = {
-    pizza: [['crust', '🍞', 'Crust'], ['sauce', '🍅', 'Sauce'], ['toppings', '🍄', 'Toppings'], ['name', '🏷️', 'Name'], ['menu', '⭐', 'Menu']],
+    pizza: [['crust', '🍞', 'Crust'], ['sauce', '🍅', 'Sauce'], ['toppings', '🍄', 'Toppings'], ['oven', '🔥', 'Oven'], ['name', '🏷️', 'Name'], ['menu', '⭐', 'Menu']],
     salad: [['bowl', '🥣', 'Bowl'], ['greens', '🥬', 'Greens'], ['toppings', '🥕', 'Toppings'], ['name', '🏷️', 'Name'], ['menu', '⭐', 'Menu']],
-    dessert: [['cone', '🍦', 'Cone'], ['scoops', '🍨', 'Scoops'], ['toppings', '🍒', 'Toppings'], ['name', '🏷️', 'Name'], ['menu', '⭐', 'Menu']],
+    dessert: [['cone', '🍰', 'Dessert'], ['scoops', '🍨', 'Scoops'], ['toppings', '🍒', 'Toppings'], ['name', '🏷️', 'Name'], ['menu', '⭐', 'Menu']],
+    drink: [['drink', '🥤', 'Drink'], ['toppings', '🍋', 'Toppings'], ['name', '🏷️', 'Name'], ['menu', '⭐', 'Menu']],
   };
+  // Only gelato has scoops.
+  const tabShown = (it, page) => page !== 'scoops' || (it.kind || 'gelato') === 'gelato';
+
+  const FROSTINGS = [
+    ['#fff6e6', 'Vanilla'], ['#ffc2d6', 'Pink'], ['#6b3a22', 'Chocolate'], ['#bfe8ff', 'Blue'],
+    ['#c9f2c7', 'Mint'], ['#fff07a', 'Lemon'], ['#d9c2ff', 'Purple'],
+  ];
+  const MUG_COLORS = [
+    ['#ef476f', 'Pink'], ['#ff9f1c', 'Orange'], ['#ffd23f', 'Yellow'], ['#5cc96b', 'Green'],
+    ['#4d96ff', 'Blue'], ['#9b6bff', 'Purple'], ['#f4f4f4', 'White'],
+  ];
+  const STRAWS = [
+    ['none', 'No straw'], ['#ff5d73', 'Red'], ['#ff9f1c', 'Orange'], ['#ffd23f', 'Yellow'],
+    ['#5cc96b', 'Green'], ['#4d96ff', 'Blue'], ['#9b6bff', 'Purple'], ['#ff8fb8', 'Pink'],
+  ];
+
+  const CUTS = [
+    { id: 'none', label: 'Whole' },
+    { id: 'slices', label: 'Slices' },
+    { id: 'served', label: 'Take a slice' },
+  ];
+  const HALVES = [
+    { id: 'whole', label: 'All over' },
+    { id: 'half', label: 'Half and half' },
+  ];
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789♥★!?'.split('');
 
   const SCOOP_NAMES = [['Scoop'], ['Bottom scoop', 'Top scoop'], ['Bottom scoop', 'Middle scoop', 'Top scoop']];
   const MORE_FLAVORS = ['vanilla', 'strawberry', 'chocolate'];
+
+  const PRICES = { pizza: 8, salad: 5, dessert: 4, drink: 2 };
+  const priceOf = (it) => it.price || PRICES[it.dish] || 1;
+  const MAX_ORDER = 12;
+  const MAX_MEALS = 30;
+  const MEAL_NAMES = ['Birthday Dinner', 'Family Feast', 'Picnic Lunch', 'Party Platter', 'Sunday Supper', 'Fancy Dinner', 'Movie Night', 'Pizza Party'];
 
   const MAX_TOPPINGS = 120;
   const MAX_MENU = 60;
@@ -49,10 +82,16 @@
 
   function freshItem(dish) {
     if (dish === 'salad') {
-      return { dish, bowl: { color: '#8fd3ff', pattern: 'dots' }, greens: 'lettuce', dressing: 'none', toppings: [], name: '', seed: newSeed() };
+      return { dish, bowl: { color: '#8fd3ff', pattern: 'dots' }, greens: 'lettuce', dressing: 'none', bread: 'none', toppings: [], name: '', seed: newSeed() };
     }
     if (dish === 'dessert') {
-      return { dish, container: 'cone', cupColor: '#ff8fb8', scoops: ['vanilla'], sauce: 'none', toppings: [], name: '', seed: newSeed() };
+      return {
+        dish, kind: 'gelato', container: 'cone', cupColor: '#ff8fb8', scoops: ['vanilla'], sauce: 'none',
+        cake: 'chocolate', frosting: '#ffc2d6', ends: 'chips', cookie: 'chocchip', toppings: [], name: '', seed: newSeed(),
+      };
+    }
+    if (dish === 'drink') {
+      return { dish, kind: 'lemonade', flavor: 'strawberry', mug: '#ef476f', straw: '#ff5d73', toppings: [], name: '', seed: newSeed() };
     }
     return { dish: 'pizza', crust: 'thin', shape: 'round', sauce: 'tomato', cheese: 'mozzarella', toppings: [], name: '', seed: newSeed() };
   }
@@ -73,14 +112,20 @@
     dish: K.DISHES.some((d) => d.id === saved.dish) ? saved.dish : 'pizza',
     items: {},
     menu: Array.isArray(saved.menu) ? saved.menu.filter((m) => m && TABS[m.dish]) : [],
-    tabs: Object.assign({ pizza: 'crust', salad: 'bowl', dessert: 'cone' }, saved.tabs),
-    topping: Object.assign({ pizza: 'pepperoni', salad: 'cherrytomato', dessert: 'sprinkles' }, saved.topping),
+    tabs: Object.assign({ pizza: 'crust', salad: 'bowl', dessert: 'cone', drink: 'drink' }, saved.tabs),
+    topping: Object.assign({ pizza: 'pepperoni', salad: 'cherrytomato', dessert: 'sprinkles', drink: 'lemon' }, saved.topping),
     toppingSize: saved.toppingSize || 'medium',
+    letter: saved.letter || 'A',
+    ink: saved.ink || 'tomato',
+    order: Array.isArray(saved.order) ? saved.order.filter((x) => typeof x === 'string') : [], // menu ids
+    meals: Array.isArray(saved.meals) ? saved.meals.filter((m) => m && Array.isArray(m.order)) : [],
+    side: 'left', // which half of a half-and-half pizza is being chosen
     sound: saved.sound === true, // off unless turned on
   };
   for (const d of K.DISHES) {
     const it = savedItems[d.id];
-    state.items[d.id] = it && it.dish === d.id ? it : freshItem(d.id);
+    // Older saves lack newer fields: fill them in from a fresh one.
+    state.items[d.id] = it && it.dish === d.id ? Object.assign(freshItem(d.id), it) : freshItem(d.id);
     for (const t of state.items[d.id].toppings) t.born = -10; // no pop-in on reload
     if (!TABS[d.id].some(([p]) => p === state.tabs[d.id])) state.tabs[d.id] = TABS[d.id][0][0];
     if (!K.TOPPING_BY_ID[d.id][state.topping[d.id]]) state.topping[d.id] = K.TOPPINGS[d.id][0].id;
@@ -102,6 +147,10 @@
             tabs: state.tabs,
             topping: state.topping,
             toppingSize: state.toppingSize,
+            letter: state.letter,
+            ink: state.ink,
+            order: state.order,
+            meals: state.meals,
             sound: state.sound,
           })
         );
@@ -155,6 +204,17 @@
         tone(440, 0, 0.12, 0.05);
         tone(392, 0.08, 0.14, 0.04);
       },
+      oven() {
+        tone(196, 0, 0.6, 0.05, 'triangle');
+        tone(247, 0.2, 0.6, 0.04, 'triangle');
+      },
+      toss() {
+        for (let i = 0; i < 5; i++) tone(520 + i * 90 + Math.random() * 40, i * 0.08, 0.1, 0.04);
+      },
+      ding() {
+        tone(1568, 0, 0.8, 0.06);
+        tone(2093, 0.01, 0.6, 0.02);
+      },
       chime() {
         tone(784, 0, 0.4, 0.06);
         tone(988, 0.13, 0.4, 0.06);
@@ -165,7 +225,7 @@
 
   // ---------- undo (one history for each dish) ----------
 
-  const history = { pizza: [], salad: [], dessert: [] };
+  const history = { pizza: [], salad: [], dessert: [], drink: [] };
   function remember() {
     const h = history[state.dish];
     h.push(JSON.stringify(item()));
@@ -248,14 +308,194 @@
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    if (serving) {
+      drawTable();
+      requestAnimationFrame(frame);
+      return;
+    }
     const hop = clock - hopStart < 0.5 ? Math.sin(((clock - hopStart) / 0.5) * Math.PI) * 0.06 : 0;
     ctx.save();
     ctx.translate(OX, OY - hop * S);
     ctx.scale(S, S);
-    K.drawDish(ctx, item(), { time: clock, toppingScale: popScale });
+    if (baking) drawBaking();
+    else if (tossing) {
+      const v = tossedView();
+      ctx.rotate(v.rot);
+      K.drawDish(ctx, v.item, { time: clock, toppingScale: popScale });
+    } else K.drawDish(ctx, item(), { time: clock, toppingScale: popScale });
     ctx.restore();
 
     requestAnimationFrame(frame);
+  }
+
+  // ---------- the oven ----------
+
+  const BAKE_TIME = 3.4;
+  let baking = null;
+
+  function bake() {
+    if (baking || state.dish !== 'pizza') return;
+    const it = item();
+    baking = { t0: clock, was: !!it.baked };
+    if (!it.baked) change((p) => (p.baked = true), true);
+    Sound.oven();
+    refreshControls();
+  }
+
+  /** A brick oven: the pizza slides in, bakes in the glow, and slides back out. */
+  function drawBaking() {
+    const k = (clock - baking.t0) / BAKE_TIME;
+    if (k >= 1) {
+      baking = null;
+      Sound.ding();
+      toast(item().shape === 'calzone' ? 'Your calzone is baked!' : 'Your pizza is baked! The cheese is all bubbly.');
+      hopStart = clock;
+      refreshControls();
+      K.drawDish(ctx, item(), { time: clock });
+      return;
+    }
+    const ease = (x) => x * x * (3 - 2 * x);
+    const into = ease(clamp(k / 0.22, 0, 1)); // sliding in
+    const out = ease(clamp((k - 0.78) / 0.22, 0, 1)); // sliding out
+    const inside = into * (1 - out);
+    const fade = clamp(Math.min(k / 0.12, (1 - k) / 0.12), 0, 1);
+    const flick = Math.sin(clock * 13) * 0.04 + Math.sin(clock * 7.3) * 0.03;
+
+    // The oven behind.
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = '#b4532f';
+    ctx.beginPath();
+    ctx.arc(0, 0.32, 0.78, Math.PI, 0);
+    ctx.lineTo(0.78, 0.5);
+    ctx.lineTo(-0.78, 0.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,220,190,0.35)';
+    ctx.lineWidth = 0.012;
+    for (let row = 0; row < 7; row++) {
+      const y = 0.46 - row * 0.12;
+      ctx.beginPath();
+      ctx.moveTo(-0.8, y);
+      ctx.lineTo(0.8, y);
+      ctx.stroke();
+      for (let col = -7; col <= 7; col++) {
+        const x = col * 0.12 + (row % 2) * 0.06;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x, y - 0.12);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.beginPath();
+    ctx.arc(0, 0.32, 0.78, Math.PI, 0);
+    ctx.lineTo(0.78, 0.5);
+    ctx.lineTo(-0.78, 0.5);
+    ctx.closePath();
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.fill();
+    ctx.restore();
+    // The opening, glowing orange.
+    ctx.save();
+    ctx.globalAlpha = fade;
+    const g = ctx.createRadialGradient(0, 0.3, 0.05, 0, 0.25, 0.6);
+    g.addColorStop(0, '#ffcf5a');
+    g.addColorStop(0.5 + flick, '#ff7b29');
+    g.addColorStop(1, '#5a1d0c');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0.34, 0.5, Math.PI, 0);
+    ctx.lineTo(0.5, 0.46);
+    ctx.lineTo(-0.5, 0.46);
+    ctx.closePath();
+    ctx.fill();
+    // Little flames at the back.
+    for (let i = 0; i < 7; i++) {
+      const x = -0.36 + i * 0.12;
+      const h = 0.12 + Math.sin(clock * (5 + i) + i) * 0.04;
+      ctx.fillStyle = i % 2 ? 'rgba(255,200,60,0.85)' : 'rgba(255,120,40,0.85)';
+      ctx.beginPath();
+      ctx.moveTo(x - 0.05, 0.16);
+      ctx.quadraticCurveTo(x, 0.16 - h * 2, x + 0.05, 0.16);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // The pizza: big on the table, small inside the oven.
+    const it = item();
+    const show = k < 0.5 && !baking.was ? Object.assign({}, it, { baked: false }) : it;
+    ctx.save();
+    const sc = 1 - inside * 0.48;
+    ctx.translate(0, inside * 0.25);
+    ctx.scale(sc, sc * (1 - inside * 0.45));
+    K.drawDish(ctx, show, { time: clock, plate: inside < 0.5 });
+    if (inside > 0) {
+      ctx.globalAlpha = inside * (0.25 + flick);
+      ctx.fillStyle = '#ff9a3c';
+      ctx.beginPath();
+      ctx.arc(0, 0, 0.62, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    // The front of the oven's arch.
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.strokeStyle = '#8f3b1f';
+    ctx.lineWidth = 0.06;
+    ctx.beginPath();
+    ctx.arc(0, 0.34, 0.53, Math.PI, 0);
+    ctx.stroke();
+    ctx.fillStyle = '#8f3b1f';
+    ctx.fillRect(-0.82, 0.46, 1.64, 0.08);
+    ctx.restore();
+  }
+
+  // ---------- tossing the salad ----------
+
+  const TOSS_TIME = 1.1;
+  let tossing = null;
+
+  function toss() {
+    if (tossing || state.dish !== 'salad') return;
+    const from = new Map();
+    const oldSeed = item().seed;
+    change((it) => {
+      it.seed = newSeed();
+      for (const t of it.toppings) {
+        from.set(t, [t.x, t.y]);
+        const a = Math.random() * Math.PI * 2;
+        const d = Math.sqrt(Math.random()) * 0.38;
+        t.x = Math.cos(a) * d;
+        t.y = Math.sin(a) * d;
+        if (TILTED.includes(t.type)) t.rot = Math.random() * Math.PI * 2;
+      }
+    }, true);
+    tossing = { t0: clock, from, oldSeed, jump: new Map([...from.keys()].map((t) => [t, 0.15 + Math.random() * 0.2])) };
+    Sound.toss();
+  }
+
+  /** The salad while it is being tossed: the bowl wiggles and everything jumps. */
+  function tossedView() {
+    const k = (clock - tossing.t0) / TOSS_TIME;
+    const it = item();
+    if (k >= 1) {
+      tossing = null;
+      return { item: it, rot: 0 };
+    }
+    const e = k * k * (3 - 2 * k);
+    const view = Object.assign({}, it, {
+      seed: k < 0.5 ? tossing.oldSeed : it.seed,
+      toppings: it.toppings.map((t) => {
+        const f = tossing.from.get(t);
+        if (!f) return t;
+        const up = Math.sin(k * Math.PI) * (tossing.jump.get(t) || 0.2);
+        return Object.assign({}, t, { x: f[0] + (t.x - f[0]) * e, y: f[1] + (t.y - f[1]) * e - up });
+      }),
+    });
+    return { item: view, rot: Math.sin(k * Math.PI * 4) * 0.08 * (1 - k) };
   }
 
   // ---------- touching the dish ----------
@@ -270,7 +510,10 @@
     return null;
   }
 
-  const TILTED = ['pepper', 'onion', 'pineapple', 'ham', 'basil', 'mushroom', 'avocado', 'carrot', 'crouton', 'cheese', 'egg', 'walnut', 'heart', 'star', 'mint', 'cookie'];
+  const TILTED = ['pepper', 'onion', 'pineapple', 'ham', 'basil', 'mushroom', 'avocado', 'carrot', 'crouton', 'cheese', 'egg', 'walnut', 'heart', 'star', 'mint', 'cookie',
+    'chicken', 'spinach', 'friedegg', 'anchovy', 'redpepper'];
+
+  let hiddenNote = 0;
 
   function placeTopping(u) {
     if (item().toppings.length >= MAX_TOPPINGS) {
@@ -279,9 +522,11 @@
     }
     const dish = state.dish;
     const type = state.topping[dish];
-    const spin = dish !== 'dessert' && TILTED.includes(type) ? Math.random() * Math.PI * 2 : TILTED.includes(type) ? (Math.random() - 0.5) * 0.6 : 0;
+    const spin = type === 'letter' ? (Math.random() - 0.5) * 0.3
+      : dish !== 'dessert' && TILTED.includes(type) ? Math.random() * Math.PI * 2
+        : TILTED.includes(type) ? (Math.random() - 0.5) * 0.6 : 0;
     change((it) => {
-      it.toppings.push({
+      const t = {
         type,
         x: u.x,
         y: u.y,
@@ -289,8 +534,17 @@
         size: sizeValue(state.toppingSize),
         seed: newSeed(),
         born: clock,
-      });
+      };
+      if (type === 'letter') {
+        t.ch = state.letter;
+        t.ink = state.ink;
+      }
+      it.toppings.push(t);
     }, true);
+    if (item().shape === 'calzone' && clock - hiddenNote > 4) {
+      hiddenNote = clock;
+      toast('It goes inside the calzone! 🤫');
+    }
     Sound.pop(dish, type);
   }
 
@@ -298,6 +552,7 @@
 
   canvas.addEventListener('pointerdown', (ev) => {
     ev.preventDefault();
+    if (baking || tossing || serving) return;
     const r = canvas.getBoundingClientRect();
     const px = ev.clientX - r.left;
     const py = ev.clientY - r.top;
@@ -366,7 +621,7 @@
 
   function favoriteTopping(it) {
     const counts = {};
-    for (const t of it.toppings) counts[t.type] = (counts[t.type] || 0) + 1;
+    for (const t of it.toppings) if (t.type !== 'letter') counts[t.type] = (counts[t.type] || 0) + 1;
     const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
     return best ? K.TOPPING_BY_ID[it.dish][best].label : null;
   }
@@ -377,6 +632,18 @@
     if (it.dish === 'salad') {
       main = favoriteTopping(it) || byId(K.GREENS, it.greens).label;
       noun = pick(['Salad', 'Bowl', 'Garden', 'Crunch']);
+    } else if (it.dish === 'drink') {
+      const kind = byId(K.DRINKS, it.kind);
+      main = kind.id === 'milkshake' ? byId(K.SHAKE_FLAVORS, it.flavor).label : favoriteTopping(it) || pick(['Fizzy', 'Cool', 'Sippy', 'Splashy']);
+      noun = kind.id === 'milkshake' ? 'Shake' : kind.id === 'cocoa' ? pick(['Cocoa', 'Hot Chocolate']) : kind.id === 'soda' ? 'Soda'
+        : kind.id === 'orange' ? 'Juice' : 'Lemonade';
+    } else if (it.dish === 'dessert' && (it.kind || 'gelato') !== 'gelato') {
+      const kind = it.kind;
+      main = kind === 'cake' ? byId(K.CAKE_FLAVORS, it.cake).label
+        : kind === 'cookie' ? byId(K.COOKIES, it.cookie).label
+        : kind === 'cannoli' ? byId(K.CANNOLI_ENDS, it.ends).label
+        : favoriteTopping(it) || pick(['Yummy', 'Fruity', 'Creamy']);
+      noun = { cake: pick(['Cake', 'Cake Slice']), tiramisu: 'Tiramisu', cannoli: 'Cannoli', cookie: 'Cookie', fruit: 'Fruit Cup' }[kind];
     } else if (it.dish === 'dessert') {
       const top = it.scoops[it.scoops.length - 1];
       main = top === 'cookies' ? 'Cookie' : byId(K.FLAVORS, top).label.replace(' chip', '');
@@ -385,7 +652,7 @@
       const cheese = byId(K.CHEESES, it.cheese);
       const sauce = byId(K.SAUCES, it.sauce);
       main = favoriteTopping(it) || (cheese.id !== 'none' ? (cheese.id === 'four' ? 'Cheesy' : cheese.label) : sauce.id !== 'none' ? sauce.label : 'Plain');
-      noun = it.shape === 'heart' ? pick(['Sweetheart', 'Love Pizza', 'Pizza']) : pick(['Pizza', 'Pie', 'Special', 'Supreme', 'Delight']);
+      noun = it.shape === 'calzone' ? 'Calzone' : it.shape === 'heart' ? pick(['Sweetheart', 'Love Pizza', 'Pizza']) : pick(['Pizza', 'Pie', 'Special', 'Supreme', 'Delight']);
     }
     for (let i = 0; i < 6; i++) {
       const name = `${pick(ADJECTIVES)} ${main} ${noun}`;
@@ -394,7 +661,11 @@
     return `${main} ${noun}`.slice(0, NAME_MAX);
   }
 
-  const plainName = (it) => dishOf(it.dish).label;
+  function plainName(it) {
+    if (it.dish === 'drink') return byId(K.DRINKS, it.kind).label;
+    if (it.dish === 'dessert' && it.kind && it.kind !== 'gelato') return byId(K.DESSERT_KINDS, it.kind).label;
+    return dishOf(it.dish).label;
+  }
 
   // ---------- controls ----------
 
@@ -515,14 +786,71 @@
 
     lookButtons($('crusts'), K.CRUSTS, set('crust'));
     lookButtons($('shapes'), K.SHAPES, set('shape'));
-    lookButtons($('sauces'), K.SAUCES, set('sauce'));
-    lookButtons($('cheeses'), K.CHEESES, set('cheese'));
+    // On a half-and-half pizza, sauce and cheese go on the half being chosen.
+    const halfKey = (key) => (item().half && state.side === 'right' ? key + '2' : key);
+    const setHalf = (key) => (v) => {
+      const k = halfKey(key);
+      if (item()[k] !== v) change((it) => (it[k] = v));
+    };
+    lookButtons($('sauces'), K.SAUCES, setHalf('sauce'));
+    lookButtons($('cheeses'), K.CHEESES, setHalf('cheese'));
+    lookButtons($('halves'), HALVES, (v) => {
+      const half = v === 'half';
+      if (!!item().half === half) return;
+      change((it) => {
+        it.half = half;
+        if (half) {
+          if (!it.sauce2) it.sauce2 = it.sauce === 'tomato' ? 'pesto' : 'tomato';
+          if (!it.cheese2) it.cheese2 = it.cheese;
+          state.side = 'right';
+        }
+      });
+    });
+    for (const b of $('sides').children) {
+      b.addEventListener('click', () => {
+        state.side = b.dataset.value;
+        Sound.tick();
+        refreshControls();
+      });
+    }
+    lookButtons($('cuts'), CUTS, set('cut'));
+    $('bake').addEventListener('click', (ev) => {
+      bump(ev.currentTarget);
+      bake();
+    });
+    const keys = $('letters');
+    keys.innerHTML = '';
+    for (const ch of LETTERS) {
+      const b = document.createElement('button');
+      b.className = 'key';
+      b.dataset.value = ch;
+      b.textContent = ch;
+      b.setAttribute('aria-label', 'Letter ' + ch);
+      b.addEventListener('click', () => {
+        state.letter = ch;
+        Sound.tick();
+        refreshControls();
+        save();
+      });
+      keys.appendChild(b);
+    }
+    chips($('inks'), K.INKS, (v) => {
+      state.ink = v;
+      Sound.tick();
+      refreshControls();
+      save();
+    });
 
     swatches($('bowlColors'), BOWL_COLORS, () => item().bowl.color, (v) => change((it) => (it.bowl.color = v)));
     lookButtons($('bowlPatterns'), K.BOWL_PATTERNS, (v) => {
       if (item().bowl.pattern !== v) change((it) => (it.bowl.pattern = v));
     });
     lookButtons($('greens'), K.GREENS, set('greens'));
+    lookButtons($('breads'), K.BREADS, set('bread'));
+    $('toss').addEventListener('click', (ev) => {
+      bump(ev.currentTarget);
+      toss();
+    });
     lookButtons($('dressings'), K.DRESSINGS, set('dressing'));
 
     lookButtons($('containers'), K.CONTAINERS, set('container'));
@@ -553,6 +881,35 @@
       rows.appendChild(g);
     }
     lookButtons($('dessertSauces'), K.DESSERT_SAUCES, set('sauce'));
+    lookButtons($('dessertKinds'), K.DESSERT_KINDS, (v) => {
+      if ((item().kind || 'gelato') === v) return;
+      change((it) => (it.kind = v));
+    });
+    lookButtons($('cakeFlavors'), K.CAKE_FLAVORS, set('cake'));
+    swatches($('frostings'), FROSTINGS, () => item().frosting, set('frosting'));
+    lookButtons($('cannoliEnds'), K.CANNOLI_ENDS, set('ends'));
+    lookButtons($('cookies'), K.COOKIES, set('cookie'));
+
+    lookButtons($('drinks'), K.DRINKS, set('kind'));
+    lookButtons($('shakeFlavors'), K.SHAKE_FLAVORS, set('flavor'));
+    swatches($('mugColors'), MUG_COLORS, () => item().mug, set('mug'));
+    swatches($('straws'), STRAWS, () => item().straw, set('straw'));
+    $('straws').firstChild.classList.add('none');
+    $('straws').firstChild.textContent = '✕';
+
+    const prices = $('prices');
+    prices.innerHTML = '';
+    for (let n = 1; n <= 9; n++) {
+      const b = document.createElement('button');
+      b.className = 'key price';
+      b.dataset.value = String(n);
+      b.textContent = '$' + n;
+      b.setAttribute('aria-label', n + (n === 1 ? ' dollar' : ' dollars'));
+      b.addEventListener('click', () => {
+        if (priceOf(item()) !== n) change((it) => (it.price = n));
+      });
+      prices.appendChild(b);
+    }
 
     lookButtons($('toppingSizes'), TOPPING_SIZES, (v) => {
       state.toppingSize = v;
@@ -585,9 +942,27 @@
 
   /** The tabs and the topping buttons change with the dish. */
   function buildForDish() {
+    buildTabs();
+    lookButtons($('toppings'), K.TOPPINGS[state.dish], (v) => {
+      state.topping[state.dish] = v;
+      Sound.tick();
+      refreshControls();
+      save();
+    });
+    const noun = dishOf(state.dish).label.toLowerCase();
+    $('toppingHint').textContent = `Tap the ${noun} to add. Drag to move.`;
+    $('bake').hidden = state.dish !== 'pizza';
+    $('nameLabel').textContent = `Name your ${noun}`;
+    $('nameInput').placeholder = `Type a name for your ${noun}`;
+  }
+
+  function buildTabs() {
+    const it = item();
+    if (!tabShown(it, tab())) state.tabs[state.dish] = TABS[state.dish][0][0];
     const nav = $('tabs');
     nav.innerHTML = '';
     for (const [page, icon, label] of TABS[state.dish]) {
+      if (!tabShown(it, page)) continue;
       const b = document.createElement('button');
       b.className = 'tab';
       b.setAttribute('role', 'tab');
@@ -605,16 +980,8 @@
       b.addEventListener('click', () => setTab(page));
       nav.appendChild(b);
     }
-    lookButtons($('toppings'), K.TOPPINGS[state.dish], (v) => {
-      state.topping[state.dish] = v;
-      Sound.tick();
-      refreshControls();
-      save();
-    });
-    const noun = dishOf(state.dish).label.toLowerCase();
-    $('toppingHint').textContent = `Tap the ${noun} to add. Drag to move.`;
-    $('nameLabel').textContent = `Name your ${noun}`;
-    $('nameInput').placeholder = `Type a name for your ${noun}`;
+    const count = $('menuCount');
+    if (count) count.textContent = state.menu.length ? state.menu.length : '';
   }
 
   function refreshName() {
@@ -627,6 +994,8 @@
 
   function refreshControls() {
     const it = item();
+    // Undo, New or the menu can switch a dessert to or from gelato.
+    if (state.dish === 'dessert' && !!document.querySelector('.tab[data-tab="scoops"]') !== tabShown(it, 'scoops')) buildTabs();
     const page = tab();
     // Show the right page first, so its pictures can be measured.
     for (const b of document.querySelectorAll('.tab')) {
@@ -645,29 +1014,80 @@
     const noPlate = { plate: false };
 
     if (it.dish === 'pizza') {
+      const right = it.half && state.side === 'right';
       mark($('crusts'), it.crust);
       mark($('shapes'), it.shape);
-      mark($('sauces'), it.sauce);
-      mark($('cheeses'), it.cheese);
+      mark($('sauces'), right ? it.sauce2 : it.sauce);
+      mark($('cheeses'), right ? it.cheese2 : it.cheese);
+      mark($('halves'), it.half ? 'half' : 'whole');
+      mark($('sides'), state.side);
+      mark($('cuts'), it.cut || 'none');
+      $('sides').hidden = !it.half;
+      $('sauceLabel').textContent = it.half ? (right ? 'Sauce on the right half' : 'Sauce on the left half') : 'Sauce';
+      $('cheeseLabel').textContent = it.half ? (right ? 'Cheese on the right half' : 'Cheese on the left half') : 'Cheese';
+      const calzone = it.shape === 'calzone';
+      $('cutGroup').classList.toggle('dim', calzone);
+      $('bake').disabled = !!baking;
+      $('bake').textContent = it.baked ? '🔥 Bake it again' : '🔥 Into the oven!';
+      $('bakeHint').textContent = it.baked
+        ? (calzone ? 'Baked! Golden and toasty.' : 'Baked! The cheese is all bubbly.')
+        : 'Bake it until it is golden and the cheese is bubbly.';
       if (page === 'crust') {
-        minis('crusts', (cv, v) => drawMini(cv, with_({ crust: v }), noPlate));
-        minis('shapes', (cv, v) => drawMini(cv, with_({ shape: v }), noPlate));
+        minis('crusts', (cv, v) => drawMini(cv, with_({ crust: v, cut: 'none' }), noPlate));
+        minis('shapes', (cv, v) => drawMini(cv, with_({ shape: v, cut: 'none' }), noPlate));
       }
       if (page === 'sauce') {
-        minis('sauces', (cv, v) => drawMini(cv, with_({ sauce: v, cheese: 'none' }), noPlate));
-        minis('cheeses', (cv, v) => drawMini(cv, with_({ cheese: v }), noPlate));
+        const one = with_({ half: false, cut: 'none' });
+        minis('sauces', (cv, v) => drawMini(cv, Object.assign({}, one, { sauce: v, cheese: 'none', shape: 'round' }), noPlate));
+        minis('cheeses', (cv, v) => drawMini(cv, Object.assign({}, one, { cheese: v, shape: 'round', sauce: right ? it.sauce2 : it.sauce }), noPlate));
+        minis('halves', (cv, v) => drawMini(cv, with_({
+          half: v === 'half', shape: 'round', cut: 'none',
+          sauce2: it.sauce2 || (it.sauce === 'tomato' ? 'pesto' : 'tomato'), cheese2: it.cheese2 || it.cheese,
+        }), noPlate));
       }
+      if (page === 'oven') minis('cuts', (cv, v) => drawMini(cv, Object.assign({}, it, { cut: v, shape: calzone ? 'round' : it.shape }), noPlate));
     } else if (it.dish === 'salad') {
       mark($('bowlColors'), it.bowl.color);
       mark($('bowlPatterns'), it.bowl.pattern);
       mark($('greens'), it.greens);
       mark($('dressings'), it.dressing);
-      if (page === 'bowl') minis('bowlPatterns', (cv, v) => drawMini(cv, with_({ bowl: Object.assign({}, it.bowl, { pattern: v }) })));
+      mark($('breads'), it.bread || 'none');
+      if (page === 'bowl') {
+        minis('bowlPatterns', (cv, v) => drawMini(cv, with_({ bread: 'none', bowl: Object.assign({}, it.bowl, { pattern: v }) })));
+        minis('breads', (cv, v) => drawMini(cv, with_({ bread: v })));
+      }
       if (page === 'greens') {
         minis('greens', (cv, v) => drawMini(cv, with_({ greens: v, dressing: 'none' })));
         minis('dressings', (cv, v) => drawMini(cv, with_({ dressing: v })));
       }
+    } else if (it.dish === 'drink') {
+      mark($('drinks'), it.kind);
+      mark($('shakeFlavors'), it.flavor);
+      mark($('mugColors'), it.mug);
+      mark($('straws'), it.straw);
+      $('shakeGroup').hidden = it.kind !== 'milkshake';
+      $('mugGroup').hidden = it.kind !== 'cocoa';
+      if (page === 'drink') {
+        minis('drinks', (cv, v) => drawMini(cv, with_({ kind: v })));
+        minis('shakeFlavors', (cv, v) => drawMini(cv, with_({ flavor: v })));
+      }
     } else {
+      const kind = it.kind || 'gelato';
+      mark($('dessertKinds'), kind);
+      mark($('cakeFlavors'), it.cake);
+      mark($('frostings'), it.frosting);
+      mark($('cannoliEnds'), it.ends);
+      mark($('cookies'), it.cookie);
+      $('gelatoGroup').hidden = kind !== 'gelato';
+      $('cakeGroup').hidden = kind !== 'cake';
+      $('cannoliGroup').hidden = kind !== 'cannoli';
+      $('cookieGroup').hidden = kind !== 'cookie';
+      if (page === 'cone') {
+        minis('dessertKinds', (cv, v) => drawMini(cv, with_({ kind: v })));
+        if (kind === 'cake') minis('cakeFlavors', (cv, v) => drawMini(cv, with_({ cake: v })));
+        if (kind === 'cannoli') minis('cannoliEnds', (cv, v) => drawMini(cv, with_({ ends: v })));
+        if (kind === 'cookie') minis('cookies', (cv, v) => drawMini(cv, with_({ cookie: v })));
+      }
       mark($('containers'), it.container);
       mark($('cupColors'), it.cupColor);
       mark($('scoopCounts'), String(it.scoops.length));
@@ -695,13 +1115,20 @@
     }
 
     const toppingType = state.topping[state.dish];
+    const lettering = state.dish === 'pizza' && toppingType === 'letter';
+    $('letterGroup').hidden = !lettering;
+    $('inkGroup').hidden = !lettering;
+    mark($('letters'), state.letter);
+    mark($('inks'), state.ink);
     mark($('toppings'), toppingType);
     mark($('toppingSizes'), state.toppingSize);
     if (page === 'toppings') {
-      minis('toppings', (cv, v) => drawMiniTopping(cv, state.dish, { type: v }));
-      minis('toppingSizes', (cv, v) => drawMiniTopping(cv, state.dish, { type: toppingType }, sizeValue(v) / 1.45));
+      const look = (type) => ({ type, ch: state.letter, ink: state.ink });
+      minis('toppings', (cv, v) => drawMiniTopping(cv, state.dish, look(v)));
+      minis('toppingSizes', (cv, v) => drawMiniTopping(cv, state.dish, look(toppingType), sizeValue(v) / 1.45));
     }
 
+    mark($('prices'), String(priceOf(it)));
     const input = $('nameInput');
     if (document.activeElement !== input && input.value !== it.name) input.value = it.name;
     refreshName();
@@ -738,6 +1165,8 @@
   // ---------- the menu ----------
 
   function renderMenu() {
+    renderTicket();
+    renderMeals();
     const el = $('menu');
     el.innerHTML = '';
     $('menuHint').textContent = state.menu.length
@@ -769,8 +1198,12 @@
     const label = document.createElement('span');
     label.className = 'menuName' + (named ? '' : ' empty');
     label.textContent = named ? m.name : plainName(m);
-    open.append(cv, label);
+    const price = document.createElement('span');
+    price.className = 'menuPrice';
+    price.textContent = '$' + priceOf(m);
+    open.append(cv, label, price);
     open.addEventListener('click', () => {
+      endServe();
       const dish = m.dish;
       if (state.dish !== dish) {
         state.tabs[dish] = 'menu';
@@ -804,13 +1237,334 @@
       clearTimeout(armed);
       const i = state.menu.indexOf(m);
       if (i >= 0) state.menu.splice(i, 1);
+      cleanOrder();
       save();
       refreshControls();
       renderMenu();
     });
-    card.append(open, del);
+    const add = document.createElement('button');
+    add.className = 'menuAdd';
+    add.textContent = '➕';
+    add.setAttribute('aria-label', 'Order ' + (named ? m.name : 'this ' + plainName(m).toLowerCase()));
+    add.addEventListener('click', () => {
+      bump(add);
+      orderOne(m.id);
+    });
+    card.append(open, del, add);
     requestAnimationFrame(() => drawMini(cv, m));
     return card;
+  }
+
+  // ---------- the restaurant: an order ticket, the table, and meals ----------
+
+  const menuById = (id) => state.menu.find((m) => m.id === id);
+  let serving = false;
+
+  function cleanOrder() {
+    state.order = state.order.filter(menuById);
+  }
+
+  function orderOne(id) {
+    cleanOrder();
+    if (state.order.length >= MAX_ORDER) {
+      toast('The table is full! Serve it first.');
+      return;
+    }
+    state.order.push(id);
+    Sound.tick();
+    save();
+    renderTicket();
+    const m = menuById(id);
+    toast(m && m.name.trim() ? `One ${m.name}, coming up!` : 'Coming up!');
+  }
+
+  function unorderOne(id) {
+    const i = state.order.lastIndexOf(id);
+    if (i < 0) return;
+    state.order.splice(i, 1);
+    Sound.tick();
+    save();
+    renderTicket();
+  }
+
+  /** The order, grouped: [{ m, n }] in the order they were first ordered. */
+  function orderLines(order) {
+    const lines = [];
+    for (const id of order) {
+      const m = menuById(id);
+      if (!m) continue;
+      const line = lines.find((l) => l.m === m);
+      if (line) line.n++;
+      else lines.push({ m, n: 1 });
+    }
+    return lines;
+  }
+  const orderTotal = (order) => orderLines(order).reduce((sum, l) => sum + l.n * priceOf(l.m), 0);
+  const nameOf = (m) => (m.name || '').trim() || plainName(m);
+
+  function renderTicket() {
+    cleanOrder();
+    const el = $('ticket');
+    el.innerHTML = '';
+    const h = document.createElement('h3');
+    h.textContent = '🧾 Order';
+    el.appendChild(h);
+    const lines = orderLines(state.order);
+    if (!lines.length) {
+      const p = document.createElement('p');
+      p.className = 'ticketEmpty';
+      p.textContent = state.menu.length ? 'Tap ➕ on a dish to order it.' : 'Save some dishes to the menu, then order them here.';
+      el.appendChild(p);
+    }
+    for (const { m, n } of lines) {
+      const row = document.createElement('div');
+      row.className = 'ticketLine';
+      const minus = document.createElement('button');
+      minus.className = 'qty';
+      minus.textContent = '−';
+      minus.setAttribute('aria-label', 'One less ' + nameOf(m));
+      minus.addEventListener('click', () => unorderOne(m.id));
+      const what = document.createElement('span');
+      what.className = 'what';
+      what.textContent = `${dishOf(m.dish).icon} ${n > 1 ? n + ' × ' : ''}${nameOf(m)}`;
+      const plus = document.createElement('button');
+      plus.className = 'qty';
+      plus.textContent = '+';
+      plus.setAttribute('aria-label', 'One more ' + nameOf(m));
+      plus.addEventListener('click', () => orderOne(m.id));
+      const cost = document.createElement('span');
+      cost.className = 'cost';
+      cost.textContent = '$' + n * priceOf(m);
+      row.append(minus, what, plus, cost);
+      el.appendChild(row);
+    }
+    if (lines.length) {
+      const total = document.createElement('div');
+      total.className = 'ticketTotal';
+      total.innerHTML = '<span>Total</span>';
+      const t = document.createElement('span');
+      t.textContent = '$' + orderTotal(state.order);
+      total.appendChild(t);
+      el.appendChild(total);
+
+      const acts = document.createElement('div');
+      acts.className = 'ticketActs';
+      const serve = document.createElement('button');
+      serve.className = 'bake';
+      serve.textContent = '🍽️ Serve it!';
+      serve.addEventListener('click', () => startServe());
+      const clear = document.createElement('button');
+      clear.className = 'plain';
+      clear.textContent = 'Clear';
+      clear.addEventListener('click', () => {
+        state.order = [];
+        endServe();
+        Sound.undo();
+        save();
+        renderTicket();
+      });
+      acts.append(serve, clear);
+      el.appendChild(acts);
+
+      const keep = document.createElement('div');
+      keep.className = 'ticketKeep';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'words';
+      input.id = 'mealName';
+      input.maxLength = NAME_MAX;
+      input.placeholder = 'Name this meal';
+      input.autocomplete = 'off';
+      input.setAttribute('aria-label', 'Name this meal');
+      const keepBtn = document.createElement('button');
+      keepBtn.className = 'plain';
+      keepBtn.textContent = '⭐ Save meal';
+      keepBtn.addEventListener('click', () => {
+        if (state.meals.length >= MAX_MEALS) {
+          toast('There are lots of meals! Take one off first.');
+          return;
+        }
+        const name = input.value.trim().slice(0, NAME_MAX) || pick(MEAL_NAMES);
+        state.meals.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, order: state.order.slice() });
+        Sound.chime();
+        toast(`${name} is saved!`);
+        save();
+        renderMenu();
+      });
+      keep.append(input, keepBtn);
+      el.appendChild(keep);
+    }
+  }
+
+  function renderMeals() {
+    const el = $('meals');
+    el.innerHTML = '';
+    for (const meal of state.meals) meal.order = meal.order.filter(menuById);
+    if (!state.meals.length) return;
+    const h = document.createElement('h3');
+    h.textContent = '🍽️ Meals';
+    el.appendChild(h);
+    for (const meal of state.meals) {
+      const card = document.createElement('div');
+      card.className = 'menuItem mealItem';
+      const open = document.createElement('button');
+      open.className = 'menuOpen mealOpen';
+      open.setAttribute('aria-label', 'Order ' + meal.name);
+      const name = document.createElement('span');
+      name.className = 'menuName';
+      name.textContent = meal.name;
+      const what = document.createElement('span');
+      what.className = 'mealWhat';
+      what.textContent = meal.order.length ? meal.order.map((id) => dishOf(menuById(id).dish).icon).join('') : 'Empty';
+      const price = document.createElement('span');
+      price.className = 'menuPrice';
+      price.textContent = '$' + orderTotal(meal.order);
+      open.append(name, what, price);
+      open.addEventListener('click', () => {
+        if (!meal.order.length) return;
+        state.order = meal.order.slice(0, MAX_ORDER);
+        Sound.tick();
+        save();
+        renderTicket();
+        startServe();
+      });
+      const del = document.createElement('button');
+      del.className = 'menuDel';
+      del.textContent = '✕';
+      del.setAttribute('aria-label', 'Take off ' + meal.name);
+      let armed = 0;
+      del.addEventListener('click', () => {
+        if (!armed) {
+          del.classList.add('armed');
+          del.textContent = 'Remove?';
+          armed = setTimeout(() => {
+            armed = 0;
+            del.classList.remove('armed');
+            del.textContent = '✕';
+          }, 3000);
+          return;
+        }
+        clearTimeout(armed);
+        state.meals = state.meals.filter((x) => x !== meal);
+        save();
+        renderMeals();
+      });
+      card.append(open, del);
+      el.appendChild(card);
+    }
+  }
+
+  function startServe() {
+    cleanOrder();
+    if (!state.order.length) return;
+    serving = { t0: clock };
+    $('stageWrap').classList.add('serving');
+    Sound.chime();
+    toast(pick(['Dinner is served! 🍽️', 'Enjoy your meal! 😋', 'Here you go! 🍽️']));
+  }
+
+  function endServe() {
+    if (!serving) return;
+    serving = false;
+    $('stageWrap').classList.remove('serving');
+    hopStart = clock;
+  }
+
+  /** The order, laid out on a checked tablecloth. */
+  function drawTable() {
+    const lines = orderLines(state.order);
+    const plates = [];
+    for (const l of lines) for (let i = 0; i < l.n; i++) plates.push(l.m);
+    if (!plates.length) {
+      endServe();
+      return;
+    }
+    // The tablecloth.
+    const top = 60;
+    const bottom = 12;
+    const x0 = 10;
+    const x1 = W - 10;
+    const y1 = H - bottom;
+    ctx.save();
+    ctx.fillStyle = 'rgba(80,40,20,0.18)';
+    ctx.beginPath();
+    ctx.roundRect(x0 + 3, top + 5, x1 - x0, y1 - top, 22);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(x0, top, x1 - x0, y1 - top, 22);
+    ctx.fillStyle = '#fffaf2';
+    ctx.fill();
+    ctx.clip();
+    const sq = 26;
+    ctx.fillStyle = 'rgba(228,87,46,0.28)';
+    for (let x = x0; x < x1; x += sq * 2) ctx.fillRect(x, top, sq, y1 - top);
+    for (let y = top; y < y1; y += sq * 2) ctx.fillRect(x0, y, x1 - x0, sq);
+    ctx.restore();
+
+    // A grid of places, as big as they can be.
+    const n = plates.length;
+    const aw = x1 - x0 - 16;
+    const ah = y1 - top - 16 - 44; // room for the total
+    let best = { cols: 1, size: 0 };
+    for (let cols = 1; cols <= n; cols++) {
+      const rows = Math.ceil(n / cols);
+      const size = Math.min(aw / cols, ah / rows);
+      if (size > best.size) best = { cols, size };
+    }
+    const cols = best.cols;
+    const rows = Math.ceil(n / cols);
+    const cw = aw / cols;
+    const ch = ah / rows;
+    const font = Math.max(10, Math.min(15, ch * 0.09));
+    const age = clock - serving.t0;
+    for (let i = 0; i < n; i++) {
+      const m = plates[i];
+      const r = Math.floor(i / cols);
+      const inRow = r === rows - 1 ? n - r * cols : cols;
+      const c = i % cols;
+      const cx = x0 + 8 + (aw - inRow * cw) / 2 + (c + 0.5) * cw;
+      const cy = top + 8 + (r + 0.5) * ch;
+      // Each place arrives in turn.
+      const k = Math.max(0, Math.min(1, (age - i * 0.12) / 0.35));
+      if (k <= 0) continue;
+      const pop = k < 1 ? Math.sin(k * Math.PI) * 0.15 + k : 1;
+      const b = K.BOUNDS[m.dish];
+      const room = ch - font * 1.6;
+      const s = Math.min((cw * 0.86) / (b.x1 - b.x0), (room * 0.9) / (b.y1 - b.y0)) * pop;
+      ctx.save();
+      ctx.translate(cx, cy - font * 0.8);
+      ctx.translate(-((b.x0 + b.x1) / 2) * s, -((b.y0 + b.y1) / 2) * s);
+      ctx.scale(s, s);
+      K.drawDish(ctx, m, { time: clock });
+      ctx.restore();
+      ctx.globalAlpha = k;
+      const label = nameOf(m);
+      ctx.font = `700 ${font}px system-ui, sans-serif`;
+      const fits = ctx.measureText(label).width;
+      if (fits > cw - 18) ctx.font = `700 ${Math.max(8, (font * (cw - 18)) / fits)}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const tw = Math.min(cw - 6, ctx.measureText(label).width + 14);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.beginPath();
+      ctx.roundRect(cx - tw / 2, cy + ch / 2 - font * 1.55, tw, font * 1.4, font * 0.7);
+      ctx.fill();
+      ctx.fillStyle = '#4a2a1f';
+      ctx.fillText(label, cx, cy + ch / 2 - font * 0.85, cw - 14);
+      ctx.globalAlpha = 1;
+    }
+    // The bill.
+    const total = `🧾 Total: $${orderTotal(state.order)}`;
+    ctx.font = '800 16px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const tw = ctx.measureText(total).width + 24;
+    ctx.fillStyle = '#4a2a1f';
+    ctx.beginPath();
+    ctx.roundRect(W / 2 - tw / 2, y1 - 38, tw, 28, 14);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.fillText(total, W / 2, y1 - 24);
   }
 
   function saveToMenu() {
@@ -856,6 +1610,11 @@
       hopStart = clock;
     });
     $('save').addEventListener('click', saveToMenu);
+    $('backToKitchen').addEventListener('click', (ev) => {
+      bump(ev.currentTarget);
+      Sound.tick();
+      endServe();
+    });
     $('nameTag').addEventListener('click', () => {
       setTab('name');
       $('nameInput').focus();

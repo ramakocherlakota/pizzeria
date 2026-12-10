@@ -1,7 +1,7 @@
 // Offline support. Network first (so updates show up right away),
 // falling back to the cached copy when there is no connection.
 // Always ask the server (no-cache), so the page never mixes new and old files.
-const CACHE = 'pizzeria-v1';
+const CACHE = 'pizzeria-v2';
 const ASSETS = [
   './',
   'index.html',
